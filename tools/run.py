@@ -24,11 +24,11 @@ def launch(disc: str | None, prepare_only: bool) -> None:
     discdump = launcher.build_discdump(ROOT, environment)
     launcher.run([sys.executable, "-B", "tools/provision.py", "--discdump", discdump, *([disc] if disc else [])],
                  environment, cwd=ROOT)
-    build = launcher.build_product(ROOT, "crashbash_port", environment)
+    program = launcher.build_product(ROOT, "crashbash_port", environment)
     if prepare_only:
         launcher.say("Crash Bash is built and ready.")
         return
-    launcher.exec_product(build / "bin" / "crashbash_port", [str(EXECUTABLE)],
+    launcher.exec_product(program, [str(EXECUTABLE)],
                           player_environment(environment, product="crashbash"), ROOT)
 
 
