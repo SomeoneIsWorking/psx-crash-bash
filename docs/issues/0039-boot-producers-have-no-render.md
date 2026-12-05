@@ -1,6 +1,16 @@
+---
+id: 0039
+title: BOOT's HUD and menu producers have no render; component bodies above the leaves are not re-run
+status: resolved
+state_items: S006
+created: 2026-10-09
+updated: 2026-12-05
+---
 # 0039 — BOOT's HUD and menu producers have no render; component bodies above the leaves are not re-run
 
-**Status:** resolved (HUD static, menu page items fixed in issue 0040) · **State:** S006
+**State:** S006
+
+Resolution: the BOOT producers and their renders were deleted in 127f1bd; the replay re-runs the whole root scene present, so the component bodies above the leaves are re-run by construction. The pause page items are issue 0040.
 
 Done: `0x800798A4` and `0x800809A0` open a `PacketCollector::Scope` at their call sites and have
 `StateRender` installed; `0x800243A0`, `0x800248A0`, `0x8001A6D4` and `0x8001A43C` are native bodies

@@ -1,6 +1,16 @@
+---
+id: 0040
+title: BOOT's pause page items were linked into a table that was never walked again
+status: resolved
+state_items: S006
+created: 2026-10-09
+updated: 2026-12-05
+---
 # 0040 — BOOT's pause page items were linked into a table that was never walked again
 
-**Status:** resolved (port defect) · **State:** S006
+**State:** S006
+
+Resolution: 9e131ef, `render::followDrawBase` called from `game/frame/display_frame.cpp:displayFrameOwned` at the table swap.
 
 Reproduce: Polar Push replay to f1400, `pause open`, run 60 frames (also Crashball f3450, Battle Crate Crush f9240).
 Expected: the open pause page shows PAUSED and its five items (CONTINUE, SHOW RULES, OPTIONS, CHANGE ARENA, QUIT GAME).

@@ -1,6 +1,16 @@
+---
+id: 0038
+title: the menu model 0x800A28F4 really moves its faces that far
+status: resolved
+state_items: S006
+created: 2026-10-08
+updated: 2026-12-05
+---
 # 0038 — the menu model 0x800A28F4 really moves its faces that far
 
-**Status:** resolved (no defect) · **State:** S006
+**State:** S006
+
+Resolution: no defect; the large steps are off-screen near-camera faces of one moving mesh.
 
 BOOT layer-1 component `0x800A28F4` (incarnation 1) is drawn in every menu frame of the Polar Push
 replay (f476-1000) with about 500 keyed faces; a few dozen step 40-230 px between consecutive frames.

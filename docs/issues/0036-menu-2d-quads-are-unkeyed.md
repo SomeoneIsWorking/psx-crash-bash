@@ -1,6 +1,16 @@
+---
+id: 0036
+title: menu and UI 2D quads are drawn unkeyed
+status: resolved
+state_items: S006
+created: 2026-10-08
+updated: 2026-12-05
+---
 # 0036 — menu and UI 2D quads are drawn unkeyed
 
-**Status:** resolved · **State:** S006
+**State:** S006
+
+Resolution: the per-leaf producers that keyed these quads were deleted in 127f1bd (in-betweens replay the draw section); text, panel and quad components are sampled by the replay since d016595 (issue 0049), so menu 2D quads move with their component.
 
 The census over Polar Push (1,394 frames) and Crashball (3,740) left 64,308 and 94,898 primitives
 unkeyed, from the 2D leaves `0x8002992C`, `0x80029D28` and `0x8001A0D8` plus the static LOADING card

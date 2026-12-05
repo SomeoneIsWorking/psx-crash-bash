@@ -1,6 +1,14 @@
+---
+id: 0051
+title: the Crashball leak proof differs at one guest field
+status: open
+state_items: S006
+created: 2026-11-11
+updated: 2026-12-05
+---
 # 0051 — the Crashball leak proof differs at one guest field
 
-**Status:** open · **State:** S006 · **Owner:** `game/frame/draw_replay.*`
+**State:** S006 · **Owner:** `game/frame/draw_replay.*`
 
 ## Observed
 `replays/flow/crashball-control.pad` to step 2100, `fielddigest`, fps60 1 against 0 (2026-11-11): guest RAM is

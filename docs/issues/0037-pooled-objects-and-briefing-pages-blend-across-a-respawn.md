@@ -1,6 +1,16 @@
+---
+id: 0037
+title: a pooled object reused for a new thing blends across the respawn
+status: resolved
+state_items: S006
+created: 2026-10-08
+updated: 2026-12-05
+---
 # 0037 — a pooled object reused for a new thing blends across the respawn
 
-**Status:** resolved · **State:** S006
+**State:** S006
+
+Resolution: `render::ComponentIncarnations` (`game/render/component_incarnation.*`) gives each life of a component slot its own generation; after the producers went (127f1bd) `ComponentMotion` and `DrawReplay` key by it (`game/render/component_motion.h`, `game/frame/draw_replay.cpp`), so a reused slot does not blend across the respawn.
 
 Cuts are whole-frame and come from the process state, scene and menu screen (`FrameCut`). Inside one
 scene the guest re-initialises render components in place, and the model producer keyed by component

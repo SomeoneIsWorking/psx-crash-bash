@@ -1,6 +1,16 @@
+---
+id: 0049
+title: UI components are not sampled by the replay
+status: resolved
+state_items: S006
+created: 2026-11-11
+updated: 2026-12-05
+---
 # 0049 — UI components are not sampled by the replay
 
-**Status:** resolved 2026-11-11 · **State:** S006 · **Owner:** `game/render/component_motion.*`
+**State:** S006 · **Owner:** `game/render/component_motion.*`
+
+Resolution: d016595, `ComponentMotion` notes the +0x54 UI callbacks' components.
 
 ## Observed
 `ComponentMotion` notes the components `0x80019A60` (models) and `FUN_8001ACC0` (root transforms) draw. Text, panel

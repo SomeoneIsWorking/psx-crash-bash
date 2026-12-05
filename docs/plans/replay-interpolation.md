@@ -1,3 +1,10 @@
+---
+id: 0052
+title: Replay interpolation - Crash Bash
+status: in-progress
+created: 2026-11-11
+---
+
 # Replay interpolation — Crash Bash
 
 60 fps in-betweens by replaying the game's own draw section with its moving inputs blended between two

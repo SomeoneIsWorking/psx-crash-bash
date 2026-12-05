@@ -1,6 +1,16 @@
+---
+id: 0043
+title: front-end load holds show the older buffer every other present
+status: open
+state_items: S006
+created: 2026-10-16
+updated: 2026-12-05
+---
 # 0043 — front-end load holds show the older buffer every other present
 
-**Status:** load half fixed; logo holds open · **State:** S006
+**State:** S006
+
+The load half is fixed (3ca9d08, `game/disc/loading_card_skip.cpp` keeps the loading viewport's clear); the logo-hold half below is still open.
 
 ## Observed
 Real-window play check (2026-10-16, `replays/flow/polar-push-control.pad` then 75 s of the live Polar Push match,

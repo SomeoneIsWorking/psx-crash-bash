@@ -1,6 +1,16 @@
+---
+id: 0042
+title: the packaged first run is a separate launcher, not psxport's ProductHost
+status: resolved
+state_items: S018
+created: 2026-10-15
+updated: 2026-12-05
+---
 # 0042 — the packaged first run is a separate launcher, not psxport's ProductHost
 
-**Status:** resolved · **State:** S018
+**State:** S018
+
+Resolution: 282a698 folded the launcher into psxport's ProductHost; `packaging/linux/launcher_main.cpp` and its helpers are gone at HEAD.
 
 The AppImage shipped its own `main` (`packaging/linux/launcher_main.cpp`), an SDL message box and file
 dialog, `install_media.cpp` extracting and hashing the chosen `.chd`/`.zip`, and `user_paths.cpp` reading

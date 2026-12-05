@@ -1,6 +1,16 @@
+---
+id: 0045
+title: boot fences 3 and 4 present late
+status: resolved
+state_items: S016
+created: 2026-10-28
+updated: 2026-12-05
+---
 # 0045 — boot fences 3 and 4 present late
 
-**Status:** fixed against the port's guest clock (oracle not compared) · **State:** S016
+**State:** S016
+
+Resolution: 674d97d, then d6478e9 after the 049b546 revert; `game/frame/frame_driver.cpp:FrameDriver::deliverDisplayFields` delivers `Timing::vsyncFields(requested)` at HEAD.
 
 ## Observed
 40 s paced hidden runs from boot (ires 0, fps60 1, 3840x2160 sink, `PSXPORT_DEBUG=presentseq`,

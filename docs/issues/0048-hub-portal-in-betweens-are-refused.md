@@ -1,6 +1,16 @@
+---
+id: 0048
+title: the hub portal screen's in-betweens are refused
+status: resolved
+state_items: S006
+created: 2026-11-11
+updated: 2026-12-05
+---
 # 0048 — the hub portal screen's in-betweens are refused
 
-**Status:** resolved 2026-11-11 · **State:** S006 · **Owner:** `game/frame/gpu_timeout.cpp`
+**State:** S006 · **Owner:** `game/frame/gpu_timeout.cpp`
+
+Resolution: d016595, the OTC DMA body `FUN_80030220` is a title native (`game/frame/gpu_timeout.cpp`).
 
 ## Observed
 `replays/flow/crashball-control.pad`, hidden, ires 0, fps60 1, sink 3840x2160, unpaced: 781 intervals refused,
