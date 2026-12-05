@@ -1,6 +1,14 @@
+---
+id: 0050
+title: the replay has no cut below scene level, and poses do not cross-blend
+status: open
+state_items: S006
+created: 2026-11-11
+updated: 2026-12-05
+---
 # 0050 — the replay has no cut below scene level, and poses do not cross-blend
 
-**Status:** open · **State:** S006 · **Owner:** `game/frame/frame_cut.*`, `game/render/component_motion.*`
+**State:** S006 · **Owner:** `game/frame/frame_cut.*`, `game/render/component_motion.*`
 
 ## Observed (by reading, not yet seen in frames)
 - `FrameCut` holds an interval only when the process state, the mode scene or the menu screen changes. A camera

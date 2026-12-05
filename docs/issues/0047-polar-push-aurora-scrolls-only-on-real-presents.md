@@ -1,6 +1,15 @@
+---
+id: 0047
+title: the Polar Push aurora scrolls only on real presents
+status: resolved
+created: 2026-10-29
+updated: 2026-12-05
+---
 # 0047 — the Polar Push aurora scrolls only on real presents
 
-**Status:** resolved 2026-11-11 (again) · **Owner:** `game/render/texture_scroll_motion.*`
+**Owner:** `game/render/texture_scroll_motion.*`
+
+Resolution: d016595, `game/render/texture_scroll_motion.*` samples and replays the scroll's DR_MOVEs.
 
 Reopened 2026-11-11 when the texture scroll producer went with the other producers: `FUN_80028F28` links its
 copies in the update, which the replay does not run, so each in-between carried the real frame's copies.

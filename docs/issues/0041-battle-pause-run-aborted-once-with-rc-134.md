@@ -1,6 +1,14 @@
+---
+id: 0041
+title: a Battle Crate Crush pause run aborted once (rc 134) and left no log
+status: open
+state_items: S006
+created: 2026-10-09
+updated: 2026-12-05
+---
 # 0041 — a Battle Crate Crush pause run aborted once (rc 134) and left no log
 
-**Status:** open, no evidence · **State:** S006
+**State:** S006
 
 Observed once during the issue 0039 runs: Battle Crate Crush, fps60 on, 4:3, `run 9100`, `pause open` and the page walk, the
 process ended with rc 134 (SIGABRT) at about f7644 (before the pause was armed). A rerun of the same command did not abort.

@@ -1,6 +1,16 @@
+---
+id: 0044
+title: the `arena` command enters nothing
+status: open
+state_items: S016
+created: 2026-10-16
+updated: 2026-12-05
+---
 # 0044 — the `arena` command enters nothing
 
-**Status:** open · **State:** S016
+**State:** S016
+
+Still open at HEAD (2026-12-05): `game/debug/dev_arena.cpp` `Stage::AwaitArenaScreen` still commits on `guest::kArenaSelection == arena` without requiring `atArenaScreen`.
 
 ## Observed
 Real-window play check (2026-10-16): `arena 0` armed at boot logs `committed at f6` and `entered at f7` with menu

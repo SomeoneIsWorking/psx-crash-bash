@@ -1,6 +1,14 @@
+---
+id: 0035
+title: the record path's HUD is not anchored at 16 -9
+status: open
+state_items: S019
+created: 2026-10-08
+updated: 2026-12-05
+---
 # 0035 — the record path's HUD is not anchored at 16:9
 
-**Status:** open · **State:** S019
+**State:** S019
 
 At 16:9 the record path presents the guest's HUD where the guest draws it, centred on the 4:3
 buffer, with the world filling the margins (Polar Push f1370, record path against the previous native
