@@ -35,6 +35,7 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `ContextMotion` | `game/render/context_motion.*` | The draw contexts whose view `FUN_80014540` derived, sampled and blended |
 | `ComponentMotion` | `game/render/component_motion.*` | The render components the model draw, root transform and text/panel/quad callbacks drew, sampled and blended (transform, pose, screen rect) |
 | `ComponentIncarnations` | `game/render/component_incarnation.*` | Copies of the render template `0x8005A830` start a new object generation |
+| `HudAnchor` | `game/render/hud_anchor.*` | BOOT `DrawLevelHud`'s elements (split at its `eng_render`/`eng_render_subs` calls) anchored to the widened picture's edges |
 | `TextureScrollMotion` | `game/render/texture_scroll_motion.*` | The strips `FUN_80028F28` scrolled in the update, sampled; a replay rewrites their two DR_MOVEs at the blended scroll, placed by the part of a row |
 | ordering tables | `game/render/ordering_table_slots.*` | Names both tables; the draw base carried between tables |
 | AppImage | psxport `tools/port/appimage.py` over `packaging/linux/` (desktop entry, icon, metainfo) | Packages `crashbash_port` alone; the first-run disc screen and packaged defaults are psxport's `FirstRunSetup` (issue 0042) |

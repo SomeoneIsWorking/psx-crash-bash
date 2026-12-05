@@ -10,8 +10,6 @@ namespace {
 
 // 0x80010278 runs the root scene's present on the scratchpad stack.
 constexpr std::uint32_t kPresentStack = 0x1F8003FCu;
-// DisplayFrame hands DrawOTag the table's last bucket.
-constexpr std::uint32_t kOrderingTableHeadOffset = (guest::kOrderingTableBuckets - 1u) * 4u;
 
 } // namespace
 
@@ -22,13 +20,13 @@ std::optional<std::uint32_t> DrawSection::draw(Core &core, psx::present::GuestRe
   if (!redraw.dispatch(present, {})) {
     return std::nullopt;
   }
-  return core.mem_r32(guest::kOrderingTablePointer) + kOrderingTableHeadOffset;
+  return core.mem_r32(guest::kOrderingTablePointer) + guest::kOrderingTableWalkHead;
 }
 
 bool DrawSection::linked(std::uint32_t head) const {
   const std::uint32_t offset = psx::gpu::mainRamOffsetOf(head);
-  return offset == psx::gpu::mainRamOffsetOf(guest::kOrderingTableA + kOrderingTableHeadOffset) ||
-         offset == psx::gpu::mainRamOffsetOf(guest::kOrderingTableB + kOrderingTableHeadOffset);
+  return offset == psx::gpu::mainRamOffsetOf(guest::kOrderingTableA + guest::kOrderingTableWalkHead) ||
+         offset == psx::gpu::mainRamOffsetOf(guest::kOrderingTableB + guest::kOrderingTableWalkHead);
 }
 
 } // namespace crashbash
