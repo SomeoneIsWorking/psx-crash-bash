@@ -23,3 +23,5 @@ updated: 2026-12-05
 - A wrap needs the animation's keyframe count (the record `0x80019A60` reads at +0x08) and what the weighted draw
   reads past the last keyframe; a cross-blend needs both poses drawn at once, which the guest's weighted draw
   cannot do.
+
+Transcripts (checked 2026-12-05): the PSX session lists it as open on 2026-11-11 ("Round restarts and respawns aren't declared as cuts yet"); no later work or user report on it.

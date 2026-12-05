@@ -20,3 +20,5 @@ it is a point where a change in timing shows; whether the replay moves guest tim
 ## Next
 Dump RAM at that tick in both runs (`fielddigest` with a RAM dump at the tick) and name the words that differ and
 their writer.
+
+Transcripts (checked 2026-12-05): the PSX session lists it as open and untraced on 2026-11-11; no RAM dump at the tick or later work is recorded.

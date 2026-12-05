@@ -19,3 +19,5 @@ attributed, 1 span-miss); the aborting run's log was overwritten by it.
 
 Next: rerun the battle replay with a fresh `PSXPORT_LOG_FILE` per run and keep the rc, so an abort leaves its last log lines
 (the product's refusal route logs the reason before it aborts; a run with no such line is a host fault).
+
+Transcripts (checked 2026-12-05): no later Crash Bash abort and no rerun with a kept log are recorded after the 2026-10-09 pass; the user has not reported one.
