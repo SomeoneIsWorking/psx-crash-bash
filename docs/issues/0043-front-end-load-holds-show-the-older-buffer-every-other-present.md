@@ -53,3 +53,8 @@ of 255). The override now keeps the viewport and drops only the card model (S020
 Fences 344-362 and 442-460 are `UpdateIntro`'s 20-frame step delay after each logo script: `RenderIntro` draws
 nothing and the display flips between the script's last two frames, which differ only by star twinkle (117 and 21
 pixels of 164,160 at 684x240). This is the guest's own flip; the presenter still counts each as a step back.
+
+## Transcripts (checked 2026-12-05)
+The user reported on 2026-11-17: "[quote removed]".
+The load half landed that day as 3ca9d08 (on `main`); the agent left the logo holds as the guest's own flip and the load between
+rounds unchecked. The user has not said whether the flicker is gone, so the issue stays open on the logo holds.

@@ -29,3 +29,6 @@ flow for arena 2 never shows a screen with SELECT BATTLE TYPE's enter/update pai
 Rebuild the request in the Tomba! 2 `warp` pattern: arm, wait for the menu to own a screen, apply through the
 guest's own transition owner, and require the arena screen before a commit; with a unit test through
 `DevArena::applyArmed`.
+
+Transcripts (checked 2026-12-05): on 2026-11-03 the `arena` verb was replaced by the warp catalogue's `arena`/`mode` levels
+(25a501e), which still run `DevArena` and its unchanged commit check; no run of the warp entering an arena is recorded.
