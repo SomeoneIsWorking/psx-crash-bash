@@ -62,6 +62,8 @@ native/dynarec product; nothing it lands may regress Spyro 1's gates. Finish lis
 | S018 | Hosted CI truthfully covers applicable Linux, Windows, macOS, and Android product boundaries | partial | S003 | G001 |
 | S020 | Crash Bash: load operations complete without loading-only waits or presentation; logos cancel through the recovered route | verified | S003 | G004 |
 | S021 | A whole-machine save state restores into any session (other minigame, menu, same match) with image identity, generations and native keys matching the restored RAM | verified | S003, S015 | G001 |
+| S022 | Start skips every screen the player does not control | partial — from boot Start (or Cross) at the first logo goes straight to SELECT GAME TYPE through `boot/boot_logo_skip.*` (looked at 2026-12-05); match countdowns are gameplay; Adventure intros and trophy scenes not surveyed | S003 | G004 |
+| S023 | Autosave on hub transitions and a leading Continue | missing — `docs/plans/autosave-and-continue.md` | S015 | G001 |
 
 ## Capability details
 
