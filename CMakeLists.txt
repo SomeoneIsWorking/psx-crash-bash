@@ -90,6 +90,7 @@ set(CRASHBASH_SEAM_SOURCES
   game/render/component_incarnation.cpp
   game/render/component_motion.cpp
   game/render/context_motion.cpp
+  game/render/hud_anchor.cpp
   game/render/ordering_table_slots.cpp
   game/render/texture_scroll_motion.cpp
 )

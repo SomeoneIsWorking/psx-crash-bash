@@ -35,6 +35,8 @@ inline constexpr std::uint32_t kOrderingTableA = 0x8005B790u;
 inline constexpr std::uint32_t kOrderingTableB = 0x8005F79Cu;
 inline constexpr std::uint32_t kOrderingTableBuckets = 0x1000u;
 inline constexpr std::uint32_t kOrderingTablePoolCursor = 0x4008u;
+// DrawOTag walks the table from its last bucket.
+inline constexpr std::uint32_t kOrderingTableWalkHead = (kOrderingTableBuckets - 1u) * 4u;
 
 // FUN_80028F28(scroller, owner): scrolls a texture strip with two DR_MOVEs linked at the last bucket's head, in the
 // update (the Polar Push aurora).
@@ -134,6 +136,12 @@ inline constexpr std::uint32_t kMenuSceneTransition = 0x8009F8A4u;
 // FUN_80018B08(viewport, context): makes `context` the current draw context (0x800569E0), derives its view
 // (FUN_80014540) and links the viewport's draw environment (decomp gfx_set_viewport).
 inline constexpr std::uint32_t kSelectDrawContext = 0x80018B08u;
+// BOOT DrawLevelHud [0x800798A4, LevelRequirementMet): the match HUD after the game scene, through eng_render(engine)
+// (the countdown, the big scores, each player's portrait) and eng_render_subs(engine) (the HUD engines of slot 5).
+inline constexpr std::uint32_t kDrawLevelHud = 0x800798A4u;
+inline constexpr std::uint32_t kDrawLevelHudEnd = 0x8007A164u;
+inline constexpr std::uint32_t kEngineRender = 0x8001C298u;
+inline constexpr std::uint32_t kEngineRenderSubs = 0x8001C2C0u;
 // RenderState.modelDp: the depth cue model draws fade by.
 inline constexpr std::uint32_t kRenderStateModelDepthCue = 0x800569ACu;
 

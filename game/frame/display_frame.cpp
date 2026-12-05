@@ -20,7 +20,6 @@ constexpr std::uint32_t kFrameHeapWorkTicks = 0x8004E0E8u;
 constexpr std::uint32_t kFrameHeapBudgetSpent = 0x8004E0ECu;
 constexpr std::uint32_t kFrameTimerSample = 0x8004E0E4u;
 constexpr std::uint32_t kDisplayDescriptor = 0x8005B698u;
-constexpr std::uint32_t kOrderingTableDrawOffset = 0x3FFCu;
 constexpr std::uint32_t kOrderingTableHeadOffset = 0x4000u;
 constexpr std::uint32_t kVideoMode = 0x800637A8u;
 constexpr std::uint32_t kDisplayIndex = 0x8005B690u;
@@ -194,7 +193,7 @@ void displayFrameOwned(Core *core) {
     core->game->frameDriverAs<FrameDriver>().deliverDisplayFields(*core, fields);
 
     measuredGuestCall(*core, 0x8002F598u, 0x80027398u, 2u, environment.address());
-    measuredGuestCall(*core, 0x8002F35Cu, 0x800273A8u, 4u, orderingTable + kOrderingTableDrawOffset);
+    measuredGuestCall(*core, 0x8002F35Cu, 0x800273A8u, 4u, orderingTable + guest::kOrderingTableWalkHead);
     const std::uint32_t nextOrderingTable =
         orderingTable == guest::kOrderingTableA ? guest::kOrderingTableB : guest::kOrderingTableA;
     core->mem_w32(guest::kOrderingTablePointer, nextOrderingTable);
