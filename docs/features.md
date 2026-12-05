@@ -60,6 +60,7 @@ with no row runs on the framework alone. Producers and state renders in detail: 
 | hop | joins | owner |
 |---|---|---|
 | 1 | psxport F-WIDE.1 | `game/runtime/runtime.cpp:Runtime::guestWidescreenProjection` — the record canvas at the configured aspect; guest 2D is not re-laid out |
+| 2 | psxport `anchorHudElement` | `game/render/hud_anchor.cpp:HudAnchor::close` — `DrawLevelHud`'s elements moved to the drawn edges |
 
 ## F-SAVE
 

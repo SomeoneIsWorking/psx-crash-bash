@@ -8,6 +8,7 @@
 #include "game_runtime.h"
 #include "gameplay/polar_push_contact.h"
 #include "render/component_incarnation.h"
+#include "render/hud_anchor.h"
 
 class Core;
 
@@ -26,6 +27,7 @@ public:
   // The render components' incarnations, which pair a component's samples across in-betweens.
   render::ComponentIncarnations componentIncarnations;
   FrameCut frameCut;
+  render::HudAnchor hudAnchor;
   DrawReplay drawReplay{componentIncarnations};
 };
 
