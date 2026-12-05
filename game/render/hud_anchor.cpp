@@ -38,28 +38,46 @@ template <std::uint32_t Address> void engineRender(Core *core) {
   runtime::callOriginal(*core, runtime::GuestImage::Resident, Address);
 }
 
+void setViewport(Core *core) {
+  HudAnchor &anchor = session(*core).hudAnchor;
+  if (anchor.drawing() && calledFromHud(*core)) {
+    anchor.end(poolCursor(*core));
+  }
+  runtime::callOriginal(*core, runtime::GuestImage::Resident, guest::kSelectDrawContext);
+}
+
 } // namespace
 
 void HudAnchor::open(std::uint32_t cursor) {
-  starts_[0] = cursor;
-  count_ = 1;
+  count_ = 0;
+  open_ = false;
   drawing_ = true;
+  split(cursor);
 }
 
 void HudAnchor::split(std::uint32_t cursor) {
+  end(cursor);
   if (count_ == kMaxElements) {
     lucent::error("crashbash-hud", "DrawLevelHud drew more than {} elements", kMaxElements);
     std::abort();
   }
-  starts_[count_++] = cursor;
+  elements_[count_++].first = cursor;
+  open_ = true;
+}
+
+void HudAnchor::end(std::uint32_t cursor) {
+  if (open_) {
+    elements_[count_ - 1].end = cursor;
+    open_ = false;
+  }
 }
 
 void HudAnchor::close(Core &core, std::uint32_t walkRoot, std::uint32_t cursor) {
+  end(cursor);
   drawing_ = false;
   const int centre = core.game->guestDisplay.plan().nativeExtent.width / 2;
   for (std::size_t element = 0; element < count_; ++element) {
-    const std::uint32_t end = element + 1 < count_ ? starts_[element + 1] : cursor;
-    psx::present::anchorHudElement(core, walkRoot, {.first = starts_[element], .end = end}, centre);
+    psx::present::anchorHudElement(core, walkRoot, elements_[element], centre);
   }
 }
 
@@ -76,6 +94,8 @@ void registerHudAnchorOverrides(Core &core) {
                                   guest::kEngineRenderSubs,
                                   "CrashBash::EngineRenderSubs",
                                   engineRender<guest::kEngineRenderSubs>);
+  runtime::registerNativeOverride(
+      core, runtime::GuestImage::Resident, guest::kSelectDrawContext, "CrashBash::HudSetViewport", setViewport);
 }
 
 } // namespace crashbash::render

@@ -18,7 +18,8 @@ executes it into the frame record → `FramePresenter` seals it, asks `Runtime::
   adds the margins and the guest's own primitives fill them. The match HUD is anchored (`render/hud_anchor.*`):
   BOOT `DrawLevelHud` `0x800798A4` is split into elements at each `eng_render` `0x8001C298` and `eng_render_subs`
   `0x8001C2C0` it calls (the clock digits, the countdown, each big score, each player's portrait with its power bar and
-  score digits, the slot 5 message panels), and each element's packets, taken from the table's pool cursor, move to
+  score digits, the slot 5 message panels). The `gfx_set_viewport` `0x80018B08` before the slot 5 panels ends the
+  open element: the DRAWENV it takes from the pool is no packet, so it belongs to none. Each element's packets move to
   the drawn picture's edge on their side of the centre column (psxport `anchorHudElement`); one across the centre
   stays. In-betweens anchor inside their redraw. Guest RAM keeps the 4:3 layout.
 - **A frame that presented nothing** goes to `Game::presentation.commitUnpresented`, which seals no record.
