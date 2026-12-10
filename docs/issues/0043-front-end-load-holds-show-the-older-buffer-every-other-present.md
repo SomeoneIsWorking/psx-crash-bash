@@ -55,6 +55,6 @@ nothing and the display flips between the script's last two frames, which differ
 pixels of 164,160 at 684x240). This is the guest's own flip; the presenter still counts each as a step back.
 
 ## Transcripts (checked 2026-12-05)
-The user reported on 2026-11-17: "[quote removed]".
+The user reported on 2026-11-17: some Crash Bash transition and loading screens flickered.
 The load half landed that day as 3ca9d08 (on `main`); the agent left the logo holds as the guest's own flip and the load between
 rounds unchecked. The user has not said whether the flicker is gone, so the issue stays open on the logo holds.
