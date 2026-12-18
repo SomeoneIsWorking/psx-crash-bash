@@ -1,0 +1,42 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Crash Bash Revamped",
+  "repo": "SomeoneIsWorking/psx-crash-bash",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Crash Bash disc (.chd)",
+      "help": "A .chd image of the original PlayStation disc of Crash Bash.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "chd"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "Crash_Bash_Revamped.exe",
+      "Crash_Bash_Revamped.app",
+      "AppRun"
+    ],
+    "env": {
+      "APPDIR": "{install}",
+      "PSXPORT_CRASHBASH_DISC": "{input:game}",
+      "PSXPORT_USER_DATA": "{data}"
+    }
+  },
+  "saves": [
+    "{data}/crashbash/card.mcr",
+    "{data}/crashbash/*.sav",
+    "{data}/crashbash_port/settings.ini",
+    "{data}/Crash_Bash_Revamped/settings.ini"
+  ],
+  "exit_codes": {
+    "0": "ok"
+  }
+}
