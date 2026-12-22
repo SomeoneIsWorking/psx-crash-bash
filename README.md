@@ -1,75 +1,84 @@
-# Crash Bash
+# Crash Bash Revamped
 
-Crash Bash is being migrated to one native/interpreter hybrid over the authenticated USA PlayStation
-release. The title retains its cohesive native boot, device, input and render owners; the picture is
-the guest's own GP0 output on psxport's record path. Every other guest path executes on
-psxport's per-`Core` interpreter (`GuestExecutor`).
+Play *Crash Bash* on your PC, from your own PlayStation disc.
+
+![Polar Push at 4:3 and at 16:9 side by side; the wider view shows the whole ice floe](docs/media/widescreen-comparison.png)
+*Polar Push at the original 4:3 and at 16:9: the wider view shows the whole ice floe.*
+
+## What the port adds
+
+- **Widescreen.** The view is wider and shows more of the level. Nothing is stretched. Scores and portraits sit at the
+  edges.
+- **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
+- **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
+- **No waiting for the disc.** The game's own loading waits are cut short.
+
+## What you need
+
+A disc image of the game. No game files come with the download.
+
+| Game | Version | Disc |
+|---|---|---|
+| Crash Bash | USA | `SCUS_945.70` |
+
+Other regions and revisions are refused. The current release reads `.chd` images only. The next one also reads
+`.bin`/`.cue`.
+
+## Play
+
+1. Download the file for your system from the [latest release](https://github.com/SomeoneIsWorking/psx-crash-bash/releases/latest):
+
+   | System | File |
+   |---|---|
+   | Windows 10 or 11, 64-bit | `-windows-x86_64.zip`: unpack it and open the `.exe` |
+   | Linux, 64-bit, Steam Deck included | `.AppImage`: make it executable and open it |
+   | macOS 13.3 or later | `-macos-x86_64.zip`: unpack it and open the app; macOS asks you to allow it the first time |
+
+2. The first screen asks for your disc image. Choose it once; the program remembers it.
+
+   It needs a graphics card with Vulkan support.
+
+Play with a controller or the keyboard. Esc opens the port's own menu, with the picture settings and the options
+above; F11 switches full screen.
+
+| PlayStation button | Key |
+|---|---|
+| D-pad | Arrow keys or W A S D |
+| Cross, Circle, Square, Triangle | K, L, J, I |
+| L1, R1, L2, R2 | Q, E, 1, 3 |
+| Start, Select | Enter, Right Shift or Tab |
 
 ## Screenshots
+
+![Crashball at the original 30 fps and at 60 fps side by side](docs/media/crashball-interpolation.webp)
+*Crashball at the original 30 fps and at 60 fps.*
 
 ![Polar Push at 16:9: four players on the ice floe under the aurora](docs/media/polar-push.png)
 ![Crashball at 16:9: the arena with all four bumper cars](docs/media/crashball.png)
 ![Crate Crush at 16:9: a TNT crate explodes in the jungle temple arena](docs/media/crate-crush.png)
 
-![Polar Push at 4:3 and at 16:9 side by side; the wider view shows the whole ice floe](docs/media/widescreen-comparison.png)
+## Known problems
 
-The same frame at the original 4:3 and at 16:9: the widescreen picture is the game's own geometry, not a stretch.
+In v0.2.1, the current release:
 
-![Crashball at the original 30 fps and interpolated to 60 fps side by side](docs/media/crashball-interpolation.webp)
+- **Not every mode has been tried.** Crate Crush, Polar Push, Pogo Pandemonium, Crashball and the start of Tournament
+  mode have been played. Adventure mode and the other games have not.
+- **A second controller probably does not work yet**, so expect to play against the computer only.
+- There is no autosave yet; the game saves to its own memory card as the original does.
+- The macOS version has not been tried on a real Mac by us.
 
-The same three seconds of a Crashball match at the original 30 fps (each frame shown twice) and with 60 fps interpolation.
+Press B in the game to save a report of what went wrong, or [open an
+issue](https://github.com/SomeoneIsWorking/psx-crash-bash/issues).
 
-The old offline translator integration, generated guest corpus, static dispatcher/registry, seed
-configuration, static-only verifiers, build tree, and static product binaries were deleted before
-the runtime executor was implemented. They are not a bridge, fallback, or oracle.
+## For developers
 
-The native title adapter authenticates and loads the resident executable, installs the 17
-image-qualified native owners, and selects the record path with replayed 60 fps in-betweens. Its 5
-original-body calls enter psxport's generation-aware dispatcher and scoped original-call boundary.
+The port is C++ on [psxport](https://github.com/SomeoneIsWorking/psxport). [docs/development.md](docs/development.md)
+says how to build it, how it works and where everything is.
 
-`crashbash_port` is psxport's framework `main` over a one-title catalog: `psx::host::ProductHost`
-boots Crash Bash directly, authenticates its executable against the catalog identity, and the title's
-`admitExecutable` publishes the resident image.
+## Legal
 
-## Player input and provisioning
+The code's licence is in [COPYING](COPYING).
 
-The intended default remains `./run.sh`, with an optional explicit USA CHD:
-
-```sh
-./run.sh
-./run.sh "/path/to/Crash Bash (USA).chd"
-```
-
-`run.sh` provisions the authenticated executable and modules, then starts `crashbash_port`. It never
-emits or compiles guest source. Disc resolution is explicit argument, `PSXPORT_CRASHBASH_DISC`,
-`PSXPORT_DISC`, the same keys in `.env`, the disc chosen on psxport's first-run screen, then one
-root-level `.chd`. The AppImage (psxport `tools/port/appimage.py`) ships `crashbash_port` alone; with no disc it
-shows that first-run screen. Original game content remains untracked.
-
-`run.sh` is only a stable root handoff to `uv run --frozen python bootstrap.py`. Python owns
-dependency discovery, provisioning, build policy, and launch behavior; it passes the locked
-interpreter through to project tools.
-
-## Building
-
-There are no unit tests or gates. Build with Clang:
-
-```sh
-CC=clang CXX=clang++ uv run --frozen python external/psxport/tools/port/consumer_build.py --build build/agent --target crashbash_port
-```
-
-Linux CI consumes the same framework's setup action and runs the same build without any game assets.
-The bounded replays under `replays/flow/` are the scenarios for gameplay qualification.
-
-## Product completion
-
-The complete port must prove nonzero executed guest instructions in the executor ledger, correct
-loaded-image invalidation, bounded VSync/interrupt/exception exits, image-scoped overrides, and a
-gameplay link without an engine selector. Boot, logos, menus, FMV, and a first frame are implementation
-checkpoints only. Completion requires representative controllable gameplay with correct rendering,
-audio, timing, devices, and frame-time evidence, followed by broader retail-mode coverage.
-
-See `docs/project-goals.md`, `docs/project-state.md`, `docs/codemap.md`, and
-`docs/re-frontier.md` for the canonical goal, state, ownership, and evidence boundaries.
+This is a fan project, not affiliated with or endorsed by the owners of the game, who hold all rights to it.
 
 Built with AI assistance (Claude and other LLMs).
