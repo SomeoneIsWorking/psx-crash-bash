@@ -14,7 +14,7 @@ __pycache__/
 
 # The framework. Not tracked: either a symlink to the workspace shared clone (local) or a
 # clone of its main (fresh machine). Made by psxport's tools/psxport_fetch.py.
-/external/
+/external/psxport
 
 # Android package outputs and locally built native libraries live under the
 # authoritative top-level build/ tree and are covered by build/ above.
