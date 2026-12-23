@@ -200,4 +200,59 @@ inline constexpr std::uint32_t kDiscDataLba = 0x000000ECu;
 inline constexpr std::uint32_t kDiscDataSize = 0x045D4000u;
 inline constexpr std::uint32_t kDiscTrackSectors = 0x000127FEu;
 
+// The save file in memory (decomp main/card.c): a one-block card file, its four slots at +0x200 and summed, kCardSaveRest
+// at +0x860 written and read with it and otherwise unused. A slot is empty while its first word is 0.
+inline constexpr std::uint32_t kCardStatus = 0x800655C0u;
+inline constexpr std::uint32_t kCardSlots = 0x800657C8u;
+inline constexpr std::uint32_t kCardSlotBytes = 0x194u;
+inline constexpr std::uint32_t kCardSaveRest = 0x80065E28u;
+inline constexpr std::uint32_t kCardClearSlots = 0x8002D294u;
+// CardStatus bits.
+inline constexpr std::uint32_t kCardPresent = 0x2u;
+inline constexpr std::uint32_t kCardDamaged = 0x8u;
+inline constexpr std::uint32_t kCardHasSaves = 0x10u;
+inline constexpr std::uint32_t kCardChecking = 0x40u;
+
+// BOOT's save and load screens (decomp engine/gameflow.c). A Text is a string, a Table the pointer that shows one.
+inline constexpr std::uint32_t kCountSavedWins = 0x8008F248u; // (1) opens the cups the saves' trophies unlock
+inline constexpr std::uint32_t kUpdateCupMenu = 0x8008F554u;
+inline constexpr std::uint32_t kUpdateCardPrompt = 0x80090A10u;
+inline constexpr std::uint32_t kUpdateSaveMenu = 0x80090E20u;
+inline constexpr std::uint32_t kUpdateCardSlots = 0x8009196Cu;
+inline constexpr std::uint32_t kShowCardSlots = 0x80091E58u;
+inline constexpr std::uint32_t kShowCardSlotStats = 0x80090564u;
+inline constexpr std::uint32_t kInitSaveMenu = 0x80091F54u;
+inline constexpr std::uint32_t kInitCardPromptMenu = 0x8009201Cu;
+inline constexpr std::uint32_t kGotoProcess = 0x80092AF4u;
+inline constexpr std::uint32_t kCardSlotIndex = 0x8009F3B8u;
+inline constexpr std::uint32_t kSaveMenuState = 0x8009F640u;
+inline constexpr std::uint32_t kNoSavedGamesTable = 0x8009EFD4u;
+inline constexpr std::uint32_t kTextCupLocked = 0x800AE4B4u;
+inline constexpr std::uint32_t kTextSavesDamaged = 0x800AE6ECu;
+inline constexpr std::uint32_t kTextNoSavedGames = 0x800AE760u;
+// MENU: UnlockCardLevels(1) opens the battle levels the saves' trophies unlock.
+inline constexpr std::uint32_t kUnlockCardLevels = 0x800B6C04u;
+inline constexpr std::uint32_t kTextLevelLocked = 0x800B3608u;
+inline constexpr std::uint32_t kGameExitFlags = 0x8005A644u; // GameInfo +0x30, a halfword
+inline constexpr std::uint32_t kPadPressed = 0x80051380u;    // the first pad's newly pressed buttons
+
+// The placed panels: EnginePool's engines, each with its position and a run of subengines.
+inline constexpr std::uint32_t kEnginePool = 0x800A0E78u;
+inline constexpr std::uint32_t kEngineBytes = 0x9Cu;
+inline constexpr std::uint32_t kEngineX = 0x10u;
+inline constexpr std::uint32_t kEngineY = 0x14u;
+inline constexpr std::uint32_t kEngineSubs = 0x6Cu;
+inline constexpr std::uint32_t kSubBytes = 0xA8u;
+inline constexpr std::uint32_t kSubTextColours = 0x70u;
+inline constexpr std::uint32_t kSubTextFont = 0x78u;
+// The records a panel is placed from (PlaceRec), and the save list's: a slot, the cursor, the rest of the screen.
+inline constexpr std::uint32_t kPlaceBytes = 0x24u;
+inline constexpr std::uint32_t kPlaceY = 0x6u;
+inline constexpr std::uint32_t kPlaceBottom = 0xAu;
+inline constexpr std::uint32_t kCardSlotPanel = 0x8009F298u;
+inline constexpr std::uint32_t kSaveScreenPanel = 0x8009EF64u;
+inline constexpr std::uint32_t kCardSlotsPanel = 0x8009F008u;
+inline constexpr std::uint32_t kDrawSysText = 0x800243A0u;
+inline constexpr std::uint32_t kFontPage = 0x8005B2B4u;
+
 } // namespace crashbash::guest

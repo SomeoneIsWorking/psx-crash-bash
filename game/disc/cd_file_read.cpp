@@ -7,6 +7,8 @@
 #include "disc.h"
 #include "execution/guest_execution.h"
 #include "game.h"
+#include "save/save_screens.h"
+#include "save/save_words.h"
 #include "title/guest.h"
 
 #include <array>
@@ -76,12 +78,21 @@ void cdFileReadOwned(Core *core) {
     }
   }
 
-  if (completeBootImageRead(*core, lba, destination, sectorCount) == BootImageReadResult::Rejected ||
-      completeMenuImageRead(*core, lba, destination, sectorCount) == MenuImageReadResult::Rejected ||
+  const BootImageReadResult boot = completeBootImageRead(*core, lba, destination, sectorCount);
+  const MenuImageReadResult menu = completeMenuImageRead(*core, lba, destination, sectorCount);
+  if (boot == BootImageReadResult::Rejected || menu == MenuImageReadResult::Rejected ||
       NestedModuleImage::offer(*core, lba, destination, sectorCount) == ModuleImageReadResult::Rejected) {
     core->mem_w32(guest::kCdReadActive, 0u);
     core->r[2] = 0xFFFFFFFFu;
     return;
+  }
+
+  if (boot == BootImageReadResult::Published) {
+    save::rewordBoot(*core);
+    save::layOutSaveScreens(*core);
+  }
+  if (menu == MenuImageReadResult::Published) {
+    save::rewordMenu(*core);
   }
 
   core->mem_w32(guest::kCdReadActive, 0u);

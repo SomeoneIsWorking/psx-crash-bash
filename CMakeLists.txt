@@ -93,6 +93,10 @@ set(CRASHBASH_SEAM_SOURCES
   game/render/hud_anchor.cpp
   game/render/ordering_table_slots.cpp
   game/render/texture_scroll_motion.cpp
+  game/save/guest_text.cpp
+  game/save/save_screens.cpp
+  game/save/save_times.cpp
+  game/save/save_words.cpp
 )
 
 add_library(crashbash_seam STATIC ${CRASHBASH_SEAM_SOURCES})

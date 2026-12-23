@@ -57,7 +57,7 @@ native/dynarec product; nothing it lands may regress Spyro 1's gates. Finish lis
 | S010 | Battle Mode Crate Crush reaches a live match and accepts player control | verified | `replays/flow/battle-crate-crush-control.pad`, phase-keyed v1, 9,239 of 9,239 frames delivered | G001 |
 | S011 | Tournament Mode reaches its first live Crate Crush match and accepts player control | verified | `replays/flow/tournament-crate-crush-control.pad`, phase-keyed v1, 12 segments, 9,240 of 9,240 frames delivered | G001 |
 | S012 | Polar Push reaches a visually correct, controllable live match | verified | `replays/flow/polar-push-control.pad` reaches the live DAT22510 match with P1 answering a held direction | G001 |
-| S013 | The remaining retail modes are reachable and playable | partial — Pogo Painter plays on Lightrec (`replays/flow/pogo-painter-control.pad` reaches a live DAT28272 match). On a fresh card Battle offers Crate Crush, Polar Push, Pogo Pandemonium and Ballistix; Tank Wars, Crash Dash and Medieval Mayhem show retail's own LOCKED page and need Adventure progress on the card, which is the next route | S008 | G001 |
+| S013 | The remaining retail modes are reachable and playable | partial — Pogo Painter plays on Lightrec (`replays/flow/pogo-painter-control.pad` reaches a live DAT28272 match). On a fresh card Battle offers Crate Crush, Polar Push, Pogo Pandemonium and Ballistix; Tank Wars, Crash Dash and Medieval Mayhem are locked until a save holds their Adventure trophies (they open from the save by themselves, S024), which is the next route | S008 | G001 |
 | S014 | Retail music and sound effects play at the correct rate without premature truncation | partial | S003 | G001 |
 | S015 | Every native override registration installs by runtime image identity and every original-body call executes through the dynarec | partial | S003 | G001 |
 | S016 | Representative interactive gameplay passes on the native/dynarec product | partial | S003, S004, S005, S006, S007, S008, S014, S015 | G001, G002, G003 |
@@ -67,6 +67,7 @@ native/dynarec product; nothing it lands may regress Spyro 1's gates. Finish lis
 | S021 | A whole-machine save state restores into any session (other minigame, menu, same match) with image identity, generations and native keys matching the restored RAM | verified | S003, S015 | G001 |
 | S022 | Start skips every screen the player does not control | partial — from boot Start (or Cross) at the first logo goes straight to SELECT GAME TYPE through `boot/boot_logo_skip.*` (looked at 2026-12-05); match countdowns are gameplay; Adventure intros and trophy scenes not surveyed | S003 | G004 |
 | S023 | Autosave on hub transitions and a leading Continue | missing — `docs/plans/autosave-and-continue.md` | S015 | G001 |
+| S024 | No screen talks about a memory card: saves are listed with their dates, and what they unlock opens without asking | verified — plan 0053 (2026-12-23) | S015 | G001 |
 
 ## Capability details
 

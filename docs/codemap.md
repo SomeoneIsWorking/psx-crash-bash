@@ -37,6 +37,9 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `ComponentIncarnations` | `game/render/component_incarnation.*` | Copies of the render template `0x8005A830` start a new object generation |
 | `HudAnchor` | `game/render/hud_anchor.*` | BOOT `DrawLevelHud`'s elements (split at its `eng_render`/`eng_render_subs` calls) anchored to the widened picture's edges |
 | `TextureScrollMotion` | `game/render/texture_scroll_motion.*` | The strips `FUN_80028F28` scrolled in the update, sampled; a replay rewrites their two DR_MOVEs at the blended scroll, placed by the part of a row |
+| `registerSaveScreenOverrides` | `game/save/save_screens.*` | BOOT's save and load screens and the locked levels and cups: which slot a list opens on, each save's date, what is answered without asking (plan 0053) |
+| `rewordBoot`, `rewordMenu` | `game/save/save_words.*` over `guest_text.*` | Those screens' words, written over the modules' own strings after each authenticated read |
+| save times | `game/save/save_times.*` | When each slot was saved, kept in the unused end of the save file's block |
 | ordering tables | `game/render/ordering_table_slots.*` | Names both tables; the draw base carried between tables |
 | AppImage | psxport `tools/port/appimage.py` over `packaging/linux/` (desktop entry, icon, metainfo) | Packages `crashbash_port` alone; the first-run disc screen and packaged defaults are psxport's `FirstRunSetup` (issue 0042) |
 | Android | `platform/android/` | Activity and SAF media import |

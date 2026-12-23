@@ -28,6 +28,7 @@
 #include "render/ordering_table_slots.h"
 #include "render/texture_scroll_motion.h"
 #include "runtime/session.h"
+#include "save/save_screens.h"
 #include "title/guest.h"
 
 #include <lucent/content.h>
@@ -107,6 +108,7 @@ void Runtime::registerOverrides(Game &game) {
   render::registerTextureScrollNotes(core);
   render::registerHudAnchorOverrides(core);
   render::nameOrderingTables(core);
+  save::registerSaveScreenOverrides(core);
 }
 
 std::unique_ptr<psx::game::TitleSessionState> Runtime::createSession(Game &game) {
