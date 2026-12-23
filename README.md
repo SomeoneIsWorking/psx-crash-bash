@@ -2,8 +2,7 @@
 
 Play *Crash Bash* on your PC, from your own PlayStation disc.
 
-![Polar Push at 4:3 and at 16:9 side by side; the wider view shows the whole ice floe](docs/media/widescreen-comparison.png)
-*Polar Push at the original 4:3 and at 16:9: the wider view shows the whole ice floe.*
+![Polar Push in widescreen: four racers on polar bear cubs on an ice floe under the aurora](docs/media/polar-push.jpg)
 
 ## What the port adds
 
@@ -12,6 +11,8 @@ Play *Crash Bash* on your PC, from your own PlayStation disc.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
 - **No waiting for the disc.** The game's own loading waits are cut short.
+- **Saves without memory card questions.** The save list shows when each game was saved and opens on the newest one. The
+  levels and cups your saves have unlocked are open in Battle and Tournament mode without asking.
 
 ## What you need
 
@@ -53,18 +54,21 @@ above; F11 switches full screen.
 ![Crashball at the original 30 fps and at 60 fps side by side](docs/media/crashball-interpolation.webp)
 *Crashball at the original 30 fps and at 60 fps.*
 
-![Polar Push at 16:9: four players on the ice floe under the aurora](docs/media/polar-push.png)
-![Crashball at 16:9: the arena with all four bumper cars](docs/media/crashball.png)
-![Crate Crush at 16:9: a TNT crate explodes in the jungle temple arena](docs/media/crate-crush.png)
+Pictures in widescreen with the resolution raised.
+
+![Crate Crush: a TNT crate counts down in the jungle temple](docs/media/crate-crush.jpg)
+![Crashball: four bumper cars guard their goals](docs/media/crashball.jpg)
+![Adventure mode: the hub with the ways to Crashball and Polar Panic](docs/media/adventure-hub.jpg)
 
 ## Known problems
 
-In v0.3.0, the current release:
+In the current release:
 
 - **Not every mode has been tried.** Crate Crush, Polar Push, Pogo Pandemonium, Crashball and the start of Tournament
-  mode have been played. Adventure mode and the other games have not.
+  mode have been played. In Adventure mode, only the hub, saving and loading have been tried. The other games have not.
 - **A second controller probably does not work yet**, so expect to play against the computer only.
-- There is no autosave yet; the game saves to its own memory card as the original does.
+- In widescreen, a small dark gap can show at the left or right edge of the sea in Polar Push.
+- There is no autosave yet: save in Adventure mode's hub before you quit.
 - The macOS version starts on an Apple silicon Mac, but has not been played there.
 
 Press B in the game to save a report of what went wrong, or [open an
