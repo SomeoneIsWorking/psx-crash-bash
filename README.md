@@ -62,7 +62,7 @@ Pictures in widescreen with the resolution raised.
 
 ## Known problems
 
-In the current release:
+In v0.3.1, the current release:
 
 - **Not every mode has been tried.** Crate Crush, Polar Push, Pogo Pandemonium, Crashball and the start of Tournament
   mode have been played. In Adventure mode, only the hub, saving and loading have been tried. The other games have not.
