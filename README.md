@@ -65,7 +65,7 @@ In v0.3.0, the current release:
   mode have been played. Adventure mode and the other games have not.
 - **A second controller probably does not work yet**, so expect to play against the computer only.
 - There is no autosave yet; the game saves to its own memory card as the original does.
-- The macOS version has not been tried on a real Mac.
+- The macOS version starts on an Apple silicon Mac, but has not been played there.
 
 Press B in the game to save a report of what went wrong, or [open an
 issue](https://github.com/SomeoneIsWorking/psx-crash-bash/issues).
