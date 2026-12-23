@@ -17,12 +17,12 @@ Play *Crash Bash* on your PC, from your own PlayStation disc.
 
 A disc image of the game. No game files come with the download.
 
-| Game | Version | Disc |
-|---|---|---|
-| Crash Bash | USA | `SCUS_945.70` |
+| Game | Version | Disc | CRC32 |
+|---|---|---|---|
+| Crash Bash | USA | `SCUS_945.70` | `69A6CD83` |
 
-Other regions and revisions are refused. Both `.chd` and
-`.bin`/`.cue` images work.
+Other regions and revisions are refused. The image can be a `.chd` or a `.bin`/`.cue`. The CRC32 is that of the disc's
+raw data track, the `.bin` file; a `.chd` file has a different one.
 
 ## Play
 
