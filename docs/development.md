@@ -30,6 +30,6 @@ There are no unit tests: a change is checked in the running game.
 - [project-state.md](project-state.md): what works, feature by feature, with the evidence
 - [codemap.md](codemap.md): which file owns what
 - [features.md](features.md): where the game joins psxport's features
-- [re-frontier.md](re-frontier.md): the reverse-engineering steps and their evidence
+- `external/crash_bash_decomp/docs/re-frontier.md`: the reverse-engineering steps and their evidence
 - [issues/](issues/): open and closed problems
 - [plans/](plans/): planned and finished features

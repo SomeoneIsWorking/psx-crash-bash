@@ -8,6 +8,9 @@ authenticates the user's game image, executes selected behavior in native title 
 translates all remaining MIPS through psxport's pinned Lightrec revision, widens the camera, and adds
 60 Hz interpolated presentation without accelerating simulation.
 
+RE knowledge lives in the decomp, `external/crash_bash_decomp` (github.com/SomeoneIsWorking/crash_bash_decomp, our fork of
+jake-r-r-w/crash_bash_decomp, MIT): its symbol files, `docs/re-frontier.md` and the port's names in `docs/our-names.md`.
+
 User-visible deltas from that baseline, as the product stands:
 
 - **Picture**: the guest's own GP0 output, rasterized from psxport's frame record at the internal
