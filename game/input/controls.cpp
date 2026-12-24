@@ -1,28 +1,27 @@
 #include "input/controls.h"
 
+#include "core.h"
 #include "host_input.h"
+#include "title/guest.h"
 
 #include <SDL3/SDL_scancode.h>
 
 #include <array>
+#include <cstdint>
 
 namespace crashbash::input {
 namespace {
 
 using namespace psx::input;
 
-// Every game reads the two buttons of a side as one, except Medieval Mayhem, whose heroes turn on L2 and R2 alone.
-constexpr std::uint16_t kRightSide = kButtonR1 | kButtonR2;
-constexpr std::uint16_t kLeftSide = kButtonL1 | kButtonL2;
-
-// A prompt shows the first action of its button that has a key; the prompts stand in menus, so Confirm and Back come
-// before the actions of play. Most menus do not answer Start, so Enter is Confirm and P pauses.
+// A prompt shows the first action of its button that has a key: Jump for Cross, which the how-to-play pages name and
+// the menus answer to as well, and Back for Triangle. Most menus do not answer Start, so Enter is Confirm and P pauses.
 constexpr std::array kLayout{
+    KeyBinding{
+        "jump", "Jump, Force Field", kButtonCross, {SDL_SCANCODE_SPACE, SDL_SCANCODE_K, SDL_SCANCODE_Z}, {kPadSouth}},
     KeyBinding{"confirm", "Confirm", kButtonCross, {SDL_SCANCODE_RETURN, SDL_SCANCODE_KP_ENTER}, {}},
     KeyBinding{"back", "Back", kButtonTriangle, {SDL_SCANCODE_BACKSPACE}, {}},
     KeyBinding{"attack", "Kick, Shoot, Charge", kButtonSquare, {SDL_SCANCODE_J, SDL_SCANCODE_X}, {kPadWest}},
-    KeyBinding{
-        "jump", "Jump, Force Field", kButtonCross, {SDL_SCANCODE_SPACE, SDL_SCANCODE_K, SDL_SCANCODE_Z}, {kPadSouth}},
     KeyBinding{"grab", "Pick Up, Throw, Drop Mine", kButtonCircle, {SDL_SCANCODE_L, SDL_SCANCODE_C}, {kPadEast}},
     KeyBinding{"faster",
                "Go Faster, Turn Right",
@@ -34,16 +33,25 @@ constexpr std::array kLayout{
     KeyBinding{"pause", "Pause", kButtonStart, {SDL_SCANCODE_P}, {kPadStart}},
 };
 
-// Two thumbs and three actions: attack and jump large, the third above them, the held speed on the inner side.
-constexpr std::array kTouch{
-    TouchButton{"attack", "attack", kButtonSquare, TouchCorner::BottomRight, 2.65F, 1.0F, 1.45F},
-    TouchButton{"jump", "jump", kButtonCross, TouchCorner::BottomRight, 1.0F, 1.1F, 1.5F},
-    TouchButton{"grab", "use", kButtonCircle, TouchCorner::BottomRight, 1.0F, 2.7F, 1.2F},
-    TouchButton{"faster", "turbo", kRightSide, TouchCorner::BottomRight, 2.5F, 2.5F, 1.1F},
-    TouchButton{"turn_left", "rewind", kLeftSide, TouchCorner::BottomRight, 3.85F, 2.1F, 0.95F},
-    TouchButton{"pause", "pause", kButtonStart, TouchCorner::TopRight, 0.4F, 0.4F, 0.8F},
-    TouchButton{"back", "back", kButtonTriangle, TouchCorner::TopRight, 1.6F, 0.4F, 0.8F},
-};
+// Two thumbs and three actions: jump and attack side by side, the third above them. The shoulder actions come up in the
+// games that read them; the accelerator stays on after a tap, as the thumb that would hold it jumps and boosts. All
+// stand in the margin beside the 4:3 picture of a 20:9 phone, 2.5 units wide, where no gauge is.
+enum Touch : std::uint8_t { Attack, Jump, Grab, Faster, TurnLeft, Accelerate, Pause, Back, Count };
+
+constexpr std::array<TouchButton, Touch::Count> kTouch{{
+    {"attack", "attack", kButtonSquare, TouchCorner::BottomRight, 1.95F, 0.7F, 1.15F},
+    {"jump", "jump", kButtonCross, TouchCorner::BottomRight, 0.72F, 0.85F, 1.4F},
+    {"grab", "use", kButtonCircle, TouchCorner::BottomRight, 0.65F, 2.15F, 1.15F},
+    {"faster", "turbo", kRightSide, TouchCorner::BottomRight, 1.9F, 1.85F, 1.1F},
+    {"turn_left", "rewind", kLeftSide, TouchCorner::BottomRight, 1.9F, 2.95F, 1.0F},
+    {"accelerate", "turbo", kRightSide, TouchCorner::BottomRight, 0.65F, 2.15F, 1.15F, false, true},
+    {"pause", "pause", kButtonStart, TouchCorner::TopRight, 0.4F, 0.4F, 0.8F},
+    {"back", "back", kButtonTriangle, TouchCorner::TopRight, 1.6F, 0.4F, 0.8F},
+}};
+
+constexpr std::uint32_t bit(Touch button) {
+  return 1u << button;
+}
 
 } // namespace
 
@@ -53,6 +61,29 @@ KeyLayout keyLayout() {
 
 TouchLayout touchLayout() {
   return {.buttons = kTouch};
+}
+
+std::uint32_t touchButtonsShown(Core &core) {
+  const std::uint32_t menus = bit(Attack) | bit(Jump) | bit(Pause) | bit(Back);
+  const std::uint32_t mode = core.mem_r32(guest::kGameMode);
+  if ((core.mem_r32(guest::kPauseFlags) & guest::kPauseOpenBit) != 0u || mode >= guest::kArenaCount) {
+    return menus;
+  }
+  switch (core.mem_r16(guest::kArenaTable + mode * guest::kArenaRecordBytes)) {
+  case guest::kLevelTitles:
+  case guest::kLevelPogo:
+    return menus;
+  case guest::kLevelMedieval:
+    return menus | bit(Faster) | bit(TurnLeft);
+  case guest::kLevelTanks:
+    return menus | bit(Grab) | bit(Faster) | bit(TurnLeft);
+  case guest::kLevelCrashball:
+    return menus | bit(Faster);
+  case guest::kLevelRace:
+    return menus | bit(Accelerate);
+  default:
+    return menus | bit(Grab);
+  }
 }
 
 } // namespace crashbash::input

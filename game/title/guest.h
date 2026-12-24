@@ -177,10 +177,19 @@ inline constexpr std::uint32_t kDeriveView = 0x80014540u;
 // dispatcher FUN_8007F314 needs the scene machine's prepared frame, so $a1 is not the arena index;
 // the arena goes in through the accept's flow-table entry (dev_arena.cpp).
 inline constexpr std::uint32_t kArenaSelection = 0x8009E5DCu;
-// Six-byte arena records: level type FUN_800793e8 switches on (0x104 Crashball, 0x106..0x10E arena
+// Six-byte arena records: level type FUN_800793e8 switches on (0x104 Crate Crush, 0x106..0x10E arena
 // families), per-family slot, the game's arena id.
 inline constexpr std::uint32_t kArenaTable = 0x8004DDD0u;
 inline constexpr std::uint32_t kArenaRecordBytes = 6u;
+inline constexpr std::uint32_t kArenaCount = 45u;
+// The record of the level being played (GameInfo +0x34), and the level types, by the overlay each one's ArenaDef names.
+inline constexpr std::uint32_t kGameMode = 0x8005A648u;
+inline constexpr std::uint16_t kLevelTitles = 0x101u;
+inline constexpr std::uint16_t kLevelMedieval = 0x103u;  // spin
+inline constexpr std::uint16_t kLevelTanks = 0x106u;     // tank
+inline constexpr std::uint16_t kLevelPogo = 0x107u;      // pogo
+inline constexpr std::uint16_t kLevelCrashball = 0x108u; // arkenoid
+inline constexpr std::uint16_t kLevelRace = 0x10Au;      // race
 
 // Menu mode flow: 0x800B3CA8 (SELECT GAME TYPE update) calls 0x800B5360, which stores the flow table
 // in 0x800B9620 and requests the transition from record 0x8009F8A4; 0x800B5410 advances it one
@@ -275,5 +284,15 @@ inline constexpr std::uint32_t kSaveScreenPanel = 0x8009EF64u;
 inline constexpr std::uint32_t kCardSlotsPanel = 0x8009F008u;
 inline constexpr std::uint32_t kDrawSysText = 0x800243A0u;
 inline constexpr std::uint32_t kFontPage = 0x8005B2B4u;
+// The letters' model (sysfont_dbase, an obj_dbase) and its textures (obj_texture).
+inline constexpr std::uint32_t kSysFontModel = 0x8005B63Cu;
+inline constexpr std::uint32_t kModelTextureCount = 0x10u;
+inline constexpr std::uint32_t kModelTextures = 0x18u;
+inline constexpr std::uint32_t kTextureBytes = 0x38u;
+inline constexpr std::uint32_t kTextureWidth = 0x8u;
+inline constexpr std::uint32_t kTextureHeight = 0xAu;
+inline constexpr std::uint32_t kTexturePage = 0x24u;
+inline constexpr std::uint32_t kTextureClut = 0x26u;
+inline constexpr std::uint32_t kTextureCorner = 0x28u; // u, v
 
 } // namespace crashbash::guest

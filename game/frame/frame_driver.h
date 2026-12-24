@@ -14,6 +14,10 @@ public:
   explicit FrameDriver(Game &game);
 
   void stepFrame(Core &core, std::uint32_t frame) override;
+  // Whether the process state the game asked for is the one that runs, so a state saved now resumes in it.
+  [[nodiscard]] bool atRest(Core &core) const;
+  // A loaded state stands in the middle of its process state, which must not be entered again.
+  void resumeProcessState(Core &core);
 
   // Replaces DisplayFrame's VSync(n): n is the cadence word 0x8004E0E0, extended to the next field boundary when the
   // guest clock already ran past n (Timing::vsyncFields), so audio keeps pace with that clock. Timing delivers the

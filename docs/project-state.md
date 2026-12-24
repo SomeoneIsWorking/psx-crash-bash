@@ -68,8 +68,9 @@ native/dynarec product; nothing it lands may regress Spyro 1's gates. Finish lis
 | S022 | Start skips every screen the player does not control | partial — from boot Start (or Cross) at the first logo goes straight to SELECT GAME TYPE through `boot/boot_logo_skip.*` (looked at 2026-12-05); match countdowns are gameplay; Adventure intros and trophy scenes not surveyed | S003 | G004 |
 | S023 | Autosave on hub transitions and a leading Continue | missing — `docs/plans/autosave-and-continue.md` | S015 | G001 |
 | S024 | No screen talks about a memory card: saves are listed with their dates, and what they unlock opens without asking | verified — plan 0053 (2026-12-23) | S015 | G001 |
-| S025 | The game has its own controls for keyboard, controller and touch, each changeable | partial — plan 0055, `docs/controls.md`; not tried on a phone, whole matches not played | S003 | G001 |
+| S025 | The game has its own controls for keyboard, controller and touch, each changeable | partial — plans 0055 and 0057, `docs/controls.md`; the button pictures show the set keys; not tried on a phone, whole matches not played | S003 | G001 |
 | S026 | One options menu in the game's own look, opened by Options on the title and in the pause menu, and by Esc | verified — plan 0056 (2026-12-24) | S003, S025 | G001 |
+| S027 | The player can save and load at any moment (F5, F9, the Saves page) | verified — plan 0058 (2026-12-24) | S003, S026 | G001 |
 
 ## Capability details
 

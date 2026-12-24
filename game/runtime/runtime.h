@@ -36,6 +36,10 @@ public:
 
   // The renderer allocates both parity pools from the guest heap and publishes their live bounds.
   std::optional<psx::gpu::PacketPoolExtent> packetPool(Core &core) const override;
+  bool quickSaves() const override {
+    return true;
+  }
+  bool quickSaveReady(Core &core) const override;
   bool interpolates() const override {
     return true;
   }
@@ -50,6 +54,9 @@ public:
   std::span<const psx::game::TitleIntSetting> titleIntSettings() const override;
   psx::input::KeyLayout keyLayout() const override;
   psx::input::TouchLayout touchLayout() const override;
+  std::uint32_t touchButtonsShown(Core &core) const override;
+  std::span<const psx::present::OutlineFont> outlineFonts(Core &core) const override;
+  const psx::present::OutlineGlyphs *outlineGlyphs(Core &core) const override;
   std::uint64_t inputPhase(Core &core) const override {
     return recordingPhase_.of(core);
   }

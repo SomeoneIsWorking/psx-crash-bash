@@ -66,6 +66,14 @@ void FrameDriver::finishUpdateSlice(Core &core) {
   psx::cpu::accountGuestInstructions(core, 4u);
 }
 
+bool FrameDriver::atRest(Core &core) const {
+  return activeState_ != 0u && core.mem_r32(guest::kCurrentProcessState) == activeState_;
+}
+
+void FrameDriver::resumeProcessState(Core &core) {
+  activeState_ = core.mem_r32(guest::kCurrentProcessState);
+}
+
 void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   // Developer request, applied at the frame boundary.
   Session &title = session(core);

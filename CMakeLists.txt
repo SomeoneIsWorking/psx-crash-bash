@@ -99,6 +99,7 @@ set(CRASHBASH_SEAM_SOURCES
   game/save/save_words.cpp
   game/ui/game_options.cpp
   game/ui/options_menu.cpp
+  game/ui/prompt_icons.cpp
 )
 
 add_library(crashbash_seam STATIC ${CRASHBASH_SEAM_SOURCES})

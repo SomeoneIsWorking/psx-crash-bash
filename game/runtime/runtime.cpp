@@ -136,6 +136,10 @@ bool Runtime::sealedFrameIsCut(Core &core) const {
   return session(core).frameCut.isCut();
 }
 
+bool Runtime::quickSaveReady(Core &core) const {
+  return core.game->frameDriverAs<FrameDriver>().atRest(core);
+}
+
 const psx::ui::MenuSkin *Runtime::menuSkin() const {
   return &crashbash_menu::skin;
 }
@@ -150,6 +154,18 @@ psx::input::KeyLayout Runtime::keyLayout() const {
 
 psx::input::TouchLayout Runtime::touchLayout() const {
   return input::touchLayout();
+}
+
+std::uint32_t Runtime::touchButtonsShown(Core &core) const {
+  return input::touchButtonsShown(core);
+}
+
+std::span<const psx::present::OutlineFont> Runtime::outlineFonts(Core &core) const {
+  return session(core).promptIcons.fonts(core);
+}
+
+const psx::present::OutlineGlyphs *Runtime::outlineGlyphs(Core &core) const {
+  return &session(core).promptIcons;
 }
 
 const psx::present::GuestWidescreenProjection *Runtime::guestWidescreenProjection() const {

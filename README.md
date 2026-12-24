@@ -10,6 +10,8 @@ Play *Crash Bash* on your PC, from your own PlayStation disc.
   edges.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
+- **Quick save and quick load** in play, with F5 and F9.
+- **Your own buttons on screen.** The game's button pictures show the key or controller button you have set.
 - **No waiting for the disc.** The game's own loading waits are cut short.
 - **Saves without memory card questions.** The save list shows when each game was saved and opens on the newest one. The
   levels and cups your saves have unlocked are open in Battle and Tournament mode without asking.
@@ -52,6 +54,8 @@ menu, and so does Esc at any time; F11 switches full screen. Every key and butto
 | Turn Left | Q | Left trigger or bumper |
 | Taunt | I | Y |
 | Pause | P | Menu |
+| Speed the game up | Tab, or the key left of 1, held | None until you set one |
+| Quick save, quick load | F5, F9 | None until you set one |
 | Confirm, Back | Enter, Backspace | A, Y |
 
 [docs/controls.md](docs/controls.md) says why they are where they are.

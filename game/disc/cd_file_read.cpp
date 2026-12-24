@@ -5,11 +5,13 @@
 #include "boot/nested_module_image.h"
 #include "core.h"
 #include "disc.h"
+#include "execution/dat28136_image_identity.h"
 #include "execution/guest_execution.h"
 #include "game.h"
 #include "save/save_screens.h"
 #include "save/save_words.h"
 #include "title/guest.h"
+#include "ui/prompt_icons.h"
 
 #include <array>
 #include <cstdint>
@@ -80,8 +82,10 @@ void cdFileReadOwned(Core *core) {
 
   const BootImageReadResult boot = completeBootImageRead(*core, lba, destination, sectorCount);
   const MenuImageReadResult menu = completeMenuImageRead(*core, lba, destination, sectorCount);
-  if (boot == BootImageReadResult::Rejected || menu == MenuImageReadResult::Rejected ||
-      NestedModuleImage::offer(*core, lba, destination, sectorCount) == ModuleImageReadResult::Rejected) {
+  const bool refused = boot == BootImageReadResult::Rejected || menu == MenuImageReadResult::Rejected;
+  const ModuleImageReadResult nested =
+      refused ? ModuleImageReadResult::Unrelated : NestedModuleImage::offer(*core, lba, destination, sectorCount);
+  if (refused || nested == ModuleImageReadResult::Rejected) {
     core->mem_w32(guest::kCdReadActive, 0u);
     core->r[2] = 0xFFFFFFFFu;
     return;
@@ -93,6 +97,9 @@ void cdFileReadOwned(Core *core) {
   }
   if (menu == MenuImageReadResult::Published) {
     save::rewordMenu(*core);
+  }
+  if (nested == ModuleImageReadResult::Published && lba == dat28136_image::kDiscLba) {
+    ui::rewordHub(*core);
   }
 
   core->mem_w32(guest::kCdReadActive, 0u);

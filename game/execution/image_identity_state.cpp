@@ -1,6 +1,9 @@
 #include "execution/image_identity_state.h"
 
 #include "blob_codec.h"
+#include "core.h"
+#include "frame/frame_driver.h"
+#include "game.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -151,7 +154,7 @@ bool ImageIdentityState::load(psx::platform::BlobReader &in, std::string &error)
   return true;
 }
 
-void ImageIdentityState::restored(Core &) {
+void ImageIdentityState::restored(Core &core) {
   if (!staged_) {
     lucent::error("crashbash-module", "a state was restored without the image identities its load staged");
     std::abort();
@@ -159,6 +162,7 @@ void ImageIdentityState::restored(Core &) {
   const std::vector<BoundImageRecord> records = std::move(*staged_);
   staged_.reset();
   execution_.restoreBoundImages(records);
+  core.game->frameDriverAs<FrameDriver>().resumeProcessState(core);
   for (const BoundImageRecord &record : records) {
     lucent::info("crashbash-module",
                  "restored {} identity over {} surviving range(s) of 0x{:06X}..0x{:06X}",

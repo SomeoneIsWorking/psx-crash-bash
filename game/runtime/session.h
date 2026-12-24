@@ -9,6 +9,7 @@
 #include "gameplay/polar_push_contact.h"
 #include "render/component_incarnation.h"
 #include "render/hud_anchor.h"
+#include "ui/prompt_icons.h"
 
 class Core;
 
@@ -28,6 +29,7 @@ public:
   render::ComponentIncarnations componentIncarnations;
   FrameCut frameCut;
   render::HudAnchor hudAnchor;
+  ui::PromptIcons promptIcons;
   DrawReplay drawReplay{componentIncarnations};
 };
 

@@ -42,6 +42,8 @@ pauses.
 | Confirm | Enter | menus wait for Cross, not Start, so Enter is not Pause |
 | Back | Backspace | |
 | Pause | P | |
+| Speed Up | Tab, the key left of 1 | held, or on and off if the options say so |
+| Quick Save, Quick Load | F5, F9 | apart from the game's own saves; also on the menu's Saves page |
 
 Each side's two shoulder buttons are one action, because every game that reads them reads either. J, K, L and I are where versions before had
 them; X, Z and C are for a hand on the arrows.
@@ -53,9 +55,16 @@ included**, goes faster and turns right, either left one turns left. Menu pauses
 
 ## Touch screen
 
-A stick stands where the left thumb lands. Around the right thumb: Jump and the attack, large; Pick Up above Jump; Go Faster above the attack, where the
-right forefinger can hold it while the thumb attacks and jumps; Turn Left further in. Pause and Back are small, in the top right corner. Taunt has no button of its own:
-it is Back, which is the same button in the game.
+A stick stands where the left thumb lands. Around the right thumb: Jump and the attack, side by side, and a third button above Jump only in the
+games that have one:
+
+- Pick Up in Crate Crush, Polar Push, Tank Wars and against the bosses;
+- the accelerator in Crash Dash, which **stays on after a tap**, as the thumb that would hold it jumps and boosts.
+
+Go Faster comes up above the attack in Crashball, and with Turn Left above it in Tank Wars and Medieval Mayhem, where they turn. Pause and Back
+are small, in the top right corner. Taunt has no button of its own: it is Back, which is the same button in the game.
+
+The controls stand in the margins beside the 4:3 picture of a wide phone, and the game's gauges stay at their 4:3 place while the controls show, so neither covers the other.
 
 ## Two players and more
 
@@ -64,4 +73,7 @@ three are played by the computer.
 
 ## The game's prompts
 
-The pictures of buttons in the menus and the how-to-play screens are the game's own and do not follow the device.
+The pictures of buttons in the menus and on the how-to-play pages show the key or button that is set, for the device used last. Cross is
+both Jump and Confirm, and a picture shows one key: it is Jump's, Space, because the how-to-play pages must be right and the menus answer
+to it too. Triangle shows Back's, and L1 and R1 the action of their side. A PlayStation controller keeps the original pictures. On a touch screen the keyboard's keys show until
+psxport has pictures of the touch buttons.

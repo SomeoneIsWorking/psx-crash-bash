@@ -77,7 +77,8 @@ void HudAnchor::close(Core &core, std::uint32_t walkRoot, std::uint32_t cursor) 
   drawing_ = false;
   const int centre = core.game->guestDisplay.plan().nativeExtent.width / 2;
   for (std::size_t element = 0; element < count_; ++element) {
-    psx::present::anchorHudElement(core, walkRoot, elements_[element], centre);
+    // Every game keeps its portraits in the top corners.
+    psx::present::anchorHudElement(core, walkRoot, elements_[element], centre, psx::present::HudRow::Top);
   }
 }
 
