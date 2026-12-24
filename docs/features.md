@@ -27,6 +27,7 @@ with no row runs on the framework alone. Producers and state renders in detail: 
 | hop | joins | owner |
 |---|---|---|
 | 1 | psxport F-INPUT.2 | `game/input/recording_phase.cpp:RecordingPhase::of` — outer scene and menu scene records packed |
+| 2 | psxport F-INPUT.1 | `game/input/controls.cpp:crashbash::input::keyLayout`/`touchLayout` — the actions on keyboard, controller and touch screen |
 
 ## F-CD
 
@@ -75,6 +76,14 @@ with no row runs on the framework alone. Producers and state renders in detail: 
 | hop | joins | owner |
 |---|---|---|
 | 1 | psxport F-DEBUG.1 | `game/debug/debug_menu.cpp:debug::DebugMenu` — `arenas`, `warp arena <id>/<battle|tournament>` (`DevArena`) and `pause <action>` (`DevPause`), applied by `FrameDriver::stepFrame` at a frame boundary |
+
+## CB-MENU (title only)
+
+| hop | owner |
+|---|---|
+| 1 | `game/ui/options_menu.cpp:registerOptionsMenuOverrides` — Options on the title and in the pause menu opens the port's menu |
+| 2 | `game/ui/game_options.cpp:followGameOptions` — the settings' volumes and speakers into the game's own |
+| 3 | `assets/menu/menu.rml`, `menu.rcss` — the pages and the look |
 
 ## CB-SKIP (title only)
 

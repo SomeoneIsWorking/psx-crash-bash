@@ -86,7 +86,7 @@ set(CRASHBASH_SEAM_SOURCES
   game/execution/guest_execution.cpp
   game/execution/image_identity_state.cpp
   game/gameplay/polar_push_contact.cpp
-  game/input/touch_controls.cpp
+  game/input/controls.cpp
   game/render/component_incarnation.cpp
   game/render/component_motion.cpp
   game/render/context_motion.cpp
@@ -97,12 +97,15 @@ set(CRASHBASH_SEAM_SOURCES
   game/save/save_screens.cpp
   game/save/save_times.cpp
   game/save/save_words.cpp
+  game/ui/game_options.cpp
+  game/ui/options_menu.cpp
 )
 
 add_library(crashbash_seam STATIC ${CRASHBASH_SEAM_SOURCES})
 set_target_properties(crashbash_seam PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
 target_include_directories(crashbash_seam PUBLIC ${CRASHBASH_TITLE_INCLUDE_DIRS} "${CMAKE_CURRENT_BINARY_DIR}/title_metadata")
 target_link_libraries(crashbash_seam PUBLIC psxport)
+psxport_add_menu_skin(crashbash_seam NAME crashbash DIR assets/menu)
 
 psxport_add_product(
   crashbash_port

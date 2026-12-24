@@ -129,6 +129,27 @@ inline constexpr std::uint32_t kModeScene = 0x8009F720u;
 inline constexpr std::uint32_t kPauseFlags = 0x8005A624u;
 inline constexpr std::uint32_t kPauseOpenBit = 0x1u;
 
+// process_interrupt(control, screen): puts a screen over the current one. SELECT GAME TYPE's OPTIONS calls it with the
+// menu record below and OptionsScreen of the titles overlay.
+inline constexpr std::uint32_t kProcessInterrupt = 0x8001E838u;
+inline constexpr std::uint32_t kTitlesOptionsScreen = 0x800B9510u;
+// BOOT UpdatePause, the pause dispatcher, and the chosen row; the bit it sets when OPTIONS is taken.
+inline constexpr std::uint32_t kUpdatePause = 0x8007F314u;
+inline constexpr std::uint32_t kPauseChoice = 0x8009AEECu;
+inline constexpr std::uint32_t kPauseOptionsBit = 0x100u;
+// Frames without a button, after which the titles start the demo.
+inline constexpr std::uint32_t kJoypadIdleCount = 0x80051604u;
+
+// GameOptions, saved with the game: music and effects in percent, stereo, a vibration byte for each pad.
+inline constexpr std::uint32_t kOptionMusic = 0x8005A604u;
+inline constexpr std::uint32_t kOptionEffects = kOptionMusic + 4u;
+inline constexpr std::uint32_t kOptionStereo = kOptionMusic + 8u;
+inline constexpr std::uint32_t kSoundSetStereo = 0x800222BCu;
+inline constexpr std::uint32_t kSoundSetMono = 0x800222DCu;
+
+// Nonzero in the credits, which fade the effects by lowering their option and put it back.
+inline constexpr std::uint32_t kCreditsActive = 0x80098714u;
+
 // Second scene record for the menu world, run by 0x8001E610 from FUN_80092EDC. Current is the active
 // menu screen struct (SELECT GAME TYPE is 0x800B8E28).
 inline constexpr std::uint32_t kMenuSceneTransition = 0x8009F8A4u;
@@ -200,8 +221,8 @@ inline constexpr std::uint32_t kDiscDataLba = 0x000000ECu;
 inline constexpr std::uint32_t kDiscDataSize = 0x045D4000u;
 inline constexpr std::uint32_t kDiscTrackSectors = 0x000127FEu;
 
-// The save file in memory (decomp main/card.c): a one-block card file, its four slots at +0x200 and summed, kCardSaveRest
-// at +0x860 written and read with it and otherwise unused. A slot is empty while its first word is 0.
+// The save file in memory (decomp main/card.c): a one-block card file, its four slots at +0x200 and summed,
+// kCardSaveRest at +0x860 written and read with it and otherwise unused. A slot is empty while its first word is 0.
 inline constexpr std::uint32_t kCardStatus = 0x800655C0u;
 inline constexpr std::uint32_t kCardSlots = 0x800657C8u;
 inline constexpr std::uint32_t kCardSlotBytes = 0x194u;

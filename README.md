@@ -39,15 +39,22 @@ raw data track, the `.bin` file; a `.chd` file has a different one.
 
    It needs a graphics card with Vulkan support.
 
-Play with a controller or the keyboard. Esc opens the port's own menu, with the picture settings and the options
-above; F11 switches full screen.
+Play with a controller, the keyboard or a touch screen. Options, on the title and in the pause menu, opens the port's own
+menu, and so does Esc at any time; F11 switches full screen. Every key and button can be changed in that menu, under Controls.
 
-| PlayStation button | Key |
-|---|---|
-| D-pad | Arrow keys or W A S D |
-| Cross, Circle, Square, Triangle | K, L, J, I |
-| L1, R1, L2, R2 | Q, E, 1, 3 |
-| Start, Select | Enter, Right Shift or Tab |
+| Action | Keyboard | Controller |
+|---|---|---|
+| Move | W A S D or arrow keys | Left stick or d-pad |
+| Kick, Shoot, Charge | J or X | X |
+| Jump, Force Field | Space, K or Z | A |
+| Pick Up, Throw, Drop Mine | L or C | B |
+| Go Faster, Turn Right | Left Shift or E | Right trigger or bumper |
+| Turn Left | Q | Left trigger or bumper |
+| Taunt | I | Y |
+| Pause | P | Menu |
+| Confirm, Back | Enter, Backspace | A, Y |
+
+[docs/controls.md](docs/controls.md) says why they are where they are.
 
 ## Screenshots
 

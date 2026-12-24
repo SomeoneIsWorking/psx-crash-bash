@@ -5,6 +5,7 @@
 #include "boot/boot_prefix.h"
 #include "boot/memory_card_startup.h"
 #include "core.h"
+#include "crashbash_menu_skin.h"
 #include "crt0_boot.h"
 #include "disc/cd_file_read.h"
 #include "disc/cd_license_startup.h"
@@ -20,6 +21,7 @@
 #include "gameplay/polar_push_contact.h"
 #include "guest_packet_pool_windows.h"
 #include "image_identity.h"
+#include "input/controls.h"
 #include "psx_exe_image.h"
 #include "render/component_incarnation.h"
 #include "render/component_motion.h"
@@ -30,6 +32,8 @@
 #include "runtime/session.h"
 #include "save/save_screens.h"
 #include "title/guest.h"
+#include "ui/game_options.h"
+#include "ui/options_menu.h"
 
 #include <lucent/content.h>
 #include <lucent/log.h>
@@ -109,6 +113,7 @@ void Runtime::registerOverrides(Game &game) {
   render::registerHudAnchorOverrides(core);
   render::nameOrderingTables(core);
   save::registerSaveScreenOverrides(core);
+  ui::registerOptionsMenuOverrides(core);
 }
 
 std::unique_ptr<psx::game::TitleSessionState> Runtime::createSession(Game &game) {
@@ -129,6 +134,22 @@ psx::present::ReplayFrame *Runtime::replayFrame(Core &core) {
 
 bool Runtime::sealedFrameIsCut(Core &core) const {
   return session(core).frameCut.isCut();
+}
+
+const psx::ui::MenuSkin *Runtime::menuSkin() const {
+  return &crashbash_menu::skin;
+}
+
+std::span<const psx::game::TitleIntSetting> Runtime::titleIntSettings() const {
+  return ui::gameOptionSettings();
+}
+
+psx::input::KeyLayout Runtime::keyLayout() const {
+  return input::keyLayout();
+}
+
+psx::input::TouchLayout Runtime::touchLayout() const {
+  return input::touchLayout();
 }
 
 const psx::present::GuestWidescreenProjection *Runtime::guestWidescreenProjection() const {

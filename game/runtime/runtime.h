@@ -10,6 +10,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <span>
 
 namespace crashbash {
 
@@ -45,6 +46,10 @@ public:
   const psx::game::TitleDebugMenu &debugMenu() const override {
     return debugMenu_;
   }
+  const psx::ui::MenuSkin *menuSkin() const override;
+  std::span<const psx::game::TitleIntSetting> titleIntSettings() const override;
+  psx::input::KeyLayout keyLayout() const override;
+  psx::input::TouchLayout touchLayout() const override;
   std::uint64_t inputPhase(Core &core) const override {
     return recordingPhase_.of(core);
   }

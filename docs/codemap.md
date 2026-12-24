@@ -27,7 +27,9 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `DrawSection` | `game/frame/draw_section.*` | The replayed draw section: the root scene present on the scratchpad stack, the chain head |
 | `measuredGuestCall` | `game/frame/measured_guest_call.h` | A guest call from a retail call site with its measured instruction ticks |
 | `RecordingPhase` | `game/input/recording_phase.*` | The replay key from the outer and menu scene records |
-| `TouchControls` | `game/input/touch_controls.*` | The touch pad layout and hit tests |
+| `input::keyLayout`, `input::touchLayout` | `game/input/controls.*` | The actions on keyboard, controller and touch screen; the reasons are in `docs/controls.md` |
+| `ui::registerOptionsMenuOverrides`, `ui::frameStart` | `game/ui/options_menu.*`, `assets/menu/` | The port's menu in the game's look, opened by Options on the title and in the pause menu |
+| `ui::followGameOptions` | `game/ui/game_options.*` | Music, effects and speakers, kept in the settings file and given to the game |
 | `registerPolarPushContactOverride`, `ContactCensus` | `game/gameplay/polar_push_contact.*` | DAT22510 Polar Push contact traversal, motion and effects |
 | `debug::DebugMenu` | `game/debug/debug_menu.*` | The title debug menu (psxport `TitleDebugMenu`): `arenas`, `pause` verbs and the warp catalogue (arena, mode) |
 | `DevArena`, `DevPause` | `game/debug/dev_arena.*`, `dev_pause.*` | The arena arrival and `pause` routes: armed by the debug menu, applied by the driver as pad presses |

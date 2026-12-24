@@ -8,6 +8,7 @@
 #include "logic_frame.h"
 #include "runtime/session.h"
 #include "title/guest.h"
+#include "ui/options_menu.h"
 
 #include <cstdlib>
 #include <lucent/log.h>
@@ -70,6 +71,7 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   Session &title = session(core);
   title.devArena.applyArmed(core, frame);
   title.devPause.applyArmed(core, frame);
+  ui::frameStart(core);
   // Per-frame profiler (`PSXPORT_DEBUG=perf`).
   game_.perf.frameBegin();
   game_.timing.frameTick();
