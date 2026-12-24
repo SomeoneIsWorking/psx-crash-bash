@@ -41,8 +41,9 @@ raw data track, the `.bin` file; a `.chd` file has a different one.
 
    It needs a graphics card with Vulkan support.
 
-Play with a controller, the keyboard or a touch screen. Options, on the title and in the pause menu, opens the port's own
-menu, and so does Esc at any time; F11 switches full screen. Every key and button can be changed in that menu, under Controls.
+Play with a controller, the keyboard or a touch screen. Options, on the title and in the pause menu, opens the port's
+own menu, and so does Esc at any time; F11 switches full screen. Every key and button can be changed in that menu,
+under Controls.
 
 | Action | Keyboard | Controller |
 |---|---|---|
@@ -57,6 +58,10 @@ menu, and so does Esc at any time; F11 switches full screen. Every key and butto
 | Speed the game up | Tab, or the key left of 1, held | None until you set one |
 | Quick save, quick load | F5, F9 | None until you set one |
 | Confirm, Back | Enter, Backspace | A, Y |
+
+On a touch screen: a stick on the left; Jump and Attack on the right. The other buttons show only in the arenas that
+use them. The buttons come at the first touch, stand clear of the gauges on a wide phone, and can be moved and resized
+in the menu.
 
 [docs/controls.md](docs/controls.md) says why they are where they are.
 
@@ -73,13 +78,15 @@ Pictures in widescreen with the resolution raised.
 
 ## Known problems
 
-In v0.3.2, the current release:
+In v0.4.0, the current release:
 
 - **Not every mode has been tried.** Crate Crush, Polar Push, Pogo Pandemonium, Crashball and the start of Tournament
   mode have been played. In Adventure mode, only the hub, saving and loading have been tried. The other games have not.
 - **A second controller probably does not work yet**, so expect to play against the computer only.
 - In widescreen, a small dark gap can show at the left or right edge of the sea in Polar Push.
 - There is no autosave yet: save in Adventure mode's hub before you quit.
+- The keys and touch buttons of the tank, race and Medieval Mayhem arenas have not been tried in play.
+- The touch controls have been tried only on a PC, not on a real touch screen.
 - The macOS version starts on an Apple silicon Mac, but has not been played there.
 
 Press B in the game to save a report of what went wrong, or [open an
