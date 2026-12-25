@@ -79,12 +79,12 @@ Pictures in widescreen with the resolution raised.
 
 ## Known problems
 
-In v0.5.0, the current release:
+In v0.5.1, the current release:
 
 - **Not every mode has been tried.** Crate Crush, Polar Push, Pogo Pandemonium, Crashball and the start of Tournament
   mode have been played. In Adventure mode, only the hub, saving and loading have been tried. The other games have not.
 - **Playing with several controllers has been tried only with simulated ones**, not with real ones.
-- In widescreen, a small dark gap can show at the left or right edge of the sea in Polar Push.
+- In widescreen, small black corners can show in the Bearminator and El Pogo Loco arenas, and a thin one at the horizon of Polar Push.
 - There is no autosave yet: save in Adventure mode's hub before you quit.
 - The keys and touch buttons of the tank, race and Medieval Mayhem arenas have not been tried in play.
 - The touch controls have been tried only on a PC, not on a real touch screen.
