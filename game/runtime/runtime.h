@@ -25,6 +25,10 @@ static_assert(kResidentCodeRange.end <= (identity::kTextAddress & 0x1fffffffu) +
 // the process present's draw section (DrawReplay).
 class Runtime final : public psx::game::GameRuntime {
 public:
+  // The game leaves the television's first 8 lines black.
+  psx::present::VisibleLines visibleLines() const override {
+    return {.top = 8, .count = 232};
+  }
   Runtime();
 
   // Authenticates the resident executable and binds its native owners to that image generation.
