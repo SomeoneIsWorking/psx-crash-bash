@@ -1,12 +1,21 @@
 #include "boot/nested_module_image.h"
 
 #include "execution/dat22510_image_identity.h"
+#include "execution/dat28019_image_identity.h"
+#include "execution/dat28041_image_identity.h"
+#include "execution/dat28082_image_identity.h"
+#include "execution/dat28096_image_identity.h"
+#include "execution/dat28118_image_identity.h"
 #include "execution/dat28136_image_identity.h"
+#include "execution/dat28194_image_identity.h"
 #include "execution/dat28241_image_identity.h"
 #include "execution/dat28272_image_identity.h"
+#include "execution/dat28310_image_identity.h"
+#include "execution/dat28359_image_identity.h"
 #include "execution/dat28382_image_identity.h"
 #include "execution/guest_execution.h"
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -14,68 +23,38 @@
 namespace crashbash {
 namespace {
 
-// One specification per nested overlay, each from its CMake-derived identity header.
-constexpr std::array<AuthenticatedModuleSpec, 5> kNestedSpecs{
-    AuthenticatedModuleSpec{runtime::GuestImage::Dat28136,
-                            "crashbash-usa-dat28136",
-                            dat28136_image::kDiscLba,
-                            dat28136_image::kLoadAddress,
-                            dat28136_image::kSectorCount,
-                            dat28136_image::kPayloadBytes,
-                            dat28136_image::kSha256,
-                            dat28136_image::kEntryPointerOffset,
-                            dat28136_image::kEntry},
-    AuthenticatedModuleSpec{runtime::GuestImage::Dat28272,
-                            "crashbash-usa-dat28272",
-                            dat28272_image::kDiscLba,
-                            dat28272_image::kLoadAddress,
-                            dat28272_image::kSectorCount,
-                            dat28272_image::kPayloadBytes,
-                            dat28272_image::kSha256,
-                            dat28272_image::kEntryPointerOffset,
-                            dat28272_image::kEntry},
-    AuthenticatedModuleSpec{runtime::GuestImage::Dat28241,
-                            "crashbash-usa-dat28241",
-                            dat28241_image::kDiscLba,
-                            dat28241_image::kLoadAddress,
-                            dat28241_image::kSectorCount,
-                            dat28241_image::kPayloadBytes,
-                            dat28241_image::kSha256,
-                            dat28241_image::kEntryPointerOffset,
-                            dat28241_image::kEntry},
-    AuthenticatedModuleSpec{runtime::GuestImage::Dat28382,
-                            "crashbash-usa-dat28382",
-                            dat28382_image::kDiscLba,
-                            dat28382_image::kLoadAddress,
-                            dat28382_image::kSectorCount,
-                            dat28382_image::kPayloadBytes,
-                            dat28382_image::kSha256,
-                            dat28382_image::kEntryPointerOffset,
-                            dat28382_image::kEntry},
-    AuthenticatedModuleSpec{runtime::GuestImage::Dat22510,
-                            "crashbash-usa-dat22510",
-                            dat22510_image::kDiscLba,
-                            dat22510_image::kLoadAddress,
-                            dat22510_image::kSectorCount,
-                            dat22510_image::kPayloadBytes,
-                            dat22510_image::kSha256,
-                            dat22510_image::kEntryPointerOffset,
-                            dat22510_image::kEntry},
+// The overlay whose CMake-derived identity header is namespace `module`.
+#define CRASHBASH_NESTED_SPEC(image, module)                                                                           \
+  AuthenticatedModuleSpec {                                                                                            \
+    runtime::GuestImage::image, "crashbash-usa-" #module, module##_image::kDiscLba, module##_image::kLoadAddress,      \
+        module##_image::kSectorCount, module##_image::kPayloadBytes, module##_image::kSha256,                          \
+        module##_image::kEntryPointerOffset, module##_image::kEntry                                                    \
+  }
+// Every overlay the game's ModeOverlayFiles names but MENU: one left out ends the game when its level is chosen.
+constexpr std::array kNestedSpecs{
+    CRASHBASH_NESTED_SPEC(Dat28136, dat28136),
+    CRASHBASH_NESTED_SPEC(Dat28272, dat28272),
+    CRASHBASH_NESTED_SPEC(Dat28241, dat28241),
+    CRASHBASH_NESTED_SPEC(Dat28382, dat28382),
+    CRASHBASH_NESTED_SPEC(Dat22510, dat22510),
+    CRASHBASH_NESTED_SPEC(Dat28118, dat28118),
+    CRASHBASH_NESTED_SPEC(Dat28359, dat28359),
+    CRASHBASH_NESTED_SPEC(Dat28310, dat28310),
+    CRASHBASH_NESTED_SPEC(Dat28194, dat28194),
+    CRASHBASH_NESTED_SPEC(Dat28096, dat28096),
+    CRASHBASH_NESTED_SPEC(Dat28041, dat28041),
+    CRASHBASH_NESTED_SPEC(Dat28019, dat28019),
+    CRASHBASH_NESTED_SPEC(Dat28082, dat28082),
 };
+#undef CRASHBASH_NESTED_SPEC
 
-static_assert(validModuleSpec(kNestedSpecs[0]));
-static_assert(validModuleSpec(kNestedSpecs[1]));
-static_assert(validModuleSpec(kNestedSpecs[2]));
-static_assert(validModuleSpec(kNestedSpecs[3]));
-static_assert(validModuleSpec(kNestedSpecs[4]));
+static_assert(std::ranges::all_of(kNestedSpecs, validModuleSpec));
 
 // One nested slot address: a manifest edit that moves a load address must not publish two owners of one range.
 constexpr std::uint32_t kNestedLoadAddress = 0x800B32B4u;
-static_assert(kNestedSpecs[0].loadAddress == kNestedLoadAddress);
-static_assert(kNestedSpecs[1].loadAddress == kNestedLoadAddress);
-static_assert(kNestedSpecs[2].loadAddress == kNestedLoadAddress);
-static_assert(kNestedSpecs[3].loadAddress == kNestedLoadAddress);
-static_assert(kNestedSpecs[4].loadAddress == kNestedLoadAddress);
+static_assert(std::ranges::all_of(kNestedSpecs, [](const AuthenticatedModuleSpec &spec) {
+  return spec.loadAddress == kNestedLoadAddress;
+}));
 
 // Distinct disc LBAs keep a read matching exactly one specification.
 constexpr bool distinctDiscLbas() {

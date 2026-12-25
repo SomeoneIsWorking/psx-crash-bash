@@ -4,6 +4,7 @@
 #include "core.h"
 #include "execution/guest_execution.h"
 #include "render/component_incarnation.h"
+#include "render/world_depth.h"
 #include "runtime/session.h"
 #include "title/guest.h"
 
@@ -34,7 +35,7 @@ static_assert(ComponentMotion::kWordOffsets[kPanelBottom] == 0x78u &&
 
 // The panel and quad callbacks draw in screen space from the +0x6C record while this flag is set, and under the
 // component's transform otherwise.
-constexpr std::uint32_t kScreenSpace = 0x10000000u;
+constexpr std::uint32_t kScreenSpace = guest::kComponentScreenSpace;
 // A screen-space x whose top bits are 10 is centred (FUN_8001A6D4, FUN_8001A82C); its mode steps.
 constexpr std::uint32_t kScreenXMode = 0xC000u;
 
@@ -88,6 +89,7 @@ void rootTransform(Core *core) {
 
 void modelDraw(Core *core) {
   session(*core).drawReplay.noteDrawn(core->r[7], ComponentMotion::Kind::Model);
+  const psx::cpu::DepthUnit depth = modelDepth(*core, core->r[7]);
   runtime::callOriginal(*core, runtime::GuestImage::Resident, guest::kModelDraw);
 }
 

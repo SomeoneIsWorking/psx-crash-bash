@@ -30,6 +30,14 @@ enum class GuestImage : std::uint8_t {
   Dat28272,
   Dat28241,
   Dat28382,
+  Dat28118, // spin
+  Dat28359, // papu
+  Dat28310, // tank
+  Dat28194, // race
+  Dat28096, // dino
+  Dat28041, // n2o
+  Dat28019, // chase
+  Dat28082, // bonk
 };
 
 using NativeOverride = void (*)(Core *);

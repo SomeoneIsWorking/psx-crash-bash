@@ -1,4 +1,4 @@
-// debug_menu.h — Crash Bash's debug menu: the arena route through the game's own menu flow and the pause page.
+// debug_menu.h — Crash Bash's debug menu: the warp to any level and the pause page.
 #pragma once
 
 #include "title_debug_menu.h"

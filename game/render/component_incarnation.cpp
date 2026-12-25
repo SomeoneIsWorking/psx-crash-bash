@@ -6,6 +6,7 @@
 #include "runtime/session.h"
 #include "title/guest.h"
 
+#include <algorithm>
 #include <cstdint>
 
 namespace crashbash::render {
@@ -89,6 +90,18 @@ void animationNodeType5(Core *core) {
   animationNode(core, guest::kAnimationNodeCreateType5);
 }
 
+void freeExtension(Core *core) {
+  Session &title = session(*core);
+  const std::uint32_t extension = core->r[4];
+  const bool inHeap =
+      extension > core->mem_r32(guest::kExtensionHeapFirst) && extension < core->mem_r32(guest::kExtensionHeapEnd);
+  if (inHeap && !title.drawReplay.frame().replaying()) {
+    title.componentIncarnations.end(extension,
+                                    core->mem_r32(extension - guest::kExtensionSizeBefore) & guest::kExtensionSize);
+  }
+  runtime::callOriginal(*core, GuestImage::Resident, guest::kFreeExtension);
+}
+
 void bootStaticComponentInit(Core *core) {
   runtime::callOriginal(*core, GuestImage::Boot, guest::kBootStaticComponentInit);
   beginLife(*core, guest::kBootStaticComponent);
@@ -97,12 +110,19 @@ void bootStaticComponentInit(Core *core) {
 } // namespace
 
 void ComponentIncarnations::begin(std::uint32_t component) {
-  ++generations_[psx::gpu::mainRamOffsetOf(component)];
+  ++generations_[psx::gpu::mainRamOffsetOf(component) / 4u];
+}
+
+void ComponentIncarnations::end(std::uint32_t first, std::uint32_t bytes) {
+  const std::size_t begin = psx::gpu::mainRamOffsetOf(first) / 4u;
+  const std::size_t last = std::min<std::size_t>(begin + bytes / 4u, generations_.size());
+  for (std::size_t word = begin; word < last; ++word) {
+    ++generations_[word];
+  }
 }
 
 std::uint32_t ComponentIncarnations::generation(std::uint32_t component) const {
-  const auto found = generations_.find(psx::gpu::mainRamOffsetOf(component));
-  return found == generations_.end() ? 0u : found->second;
+  return generations_[psx::gpu::mainRamOffsetOf(component) / 4u];
 }
 
 void registerComponentIncarnationOwners(Core &core) {
@@ -137,6 +157,8 @@ void registerComponentIncarnationOwners(Core &core) {
                                   guest::kAnimationNodeCreateType5,
                                   "CrashBash::AnimationNodeType5",
                                   animationNodeType5);
+  runtime::registerNativeOverride(
+      core, GuestImage::Resident, guest::kFreeExtension, "CrashBash::FreeExtension", freeExtension);
   runtime::registerNativeOverride(core,
                                   GuestImage::Boot,
                                   guest::kBootStaticComponentInit,

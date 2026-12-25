@@ -1,12 +1,15 @@
 ---
 id: 0044
 title: the `arena` command enters nothing
-status: open
+status: resolved
 state_items: S016
 created: 2026-10-16
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 # 0044 — the `arena` command enters nothing
+
+**Fixed 2026-12-25.** The menu route is gone. `warp <level>/<one player|computer>` (`game/debug/dev_warp.*`) sets the game's own next
+level and exit flags, as leaving a level does, and reaches all 45 levels of its table: matches, bosses, warp rooms and menus.
 
 **State:** S016
 

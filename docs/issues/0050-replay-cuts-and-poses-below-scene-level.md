@@ -1,12 +1,16 @@
 ---
 id: 0050
 title: the replay has no cut below scene level, and poses do not cross-blend
-status: open
+status: resolved
 state_items: S006
 created: 2026-11-11
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 # 0050 — the replay has no cut below scene level, and poses do not cross-blend
+
+**Closed 2026-12-25.** A level begun again (exit flag 0x200: the next round, Restart) is now a cut (`FrameCut`). What is left is the
+game's own animation: a switch of animation and the wrap of a loop step at 30 per second, since its draw blends only two neighbouring
+keyframes. Nothing wrong was seen from it in any level at 60 fps.
 
 **State:** S006 · **Owner:** `game/frame/frame_cut.*`, `game/render/component_motion.*`
 

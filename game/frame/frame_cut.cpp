@@ -11,6 +11,7 @@ FrameCut::SceneIdentity FrameCut::sample(Core &core) {
       .processState = core.mem_r32(guest::kCurrentProcessState),
       .scene = core.mem_r32(guest::kSceneTransition + guest::kSceneCurrentSlot),
       .menuScreen = core.mem_r32(guest::kMenuSceneTransition + guest::kSceneCurrentSlot),
+      .replaying = (core.mem_r16(guest::kGameExitFlags) & guest::kExitToReplay) != 0u,
   };
 }
 

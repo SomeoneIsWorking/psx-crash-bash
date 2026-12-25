@@ -9,13 +9,10 @@ import pathlib
 from dataclasses import dataclass
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "titles" / "crashbash" / "boot_module.json"
-MENU_MANIFEST = ROOT / "titles" / "crashbash" / "menu_module.json"
-DAT28272_MANIFEST = ROOT / "titles" / "crashbash" / "dat28272_module.json"
-DAT28241_MANIFEST = ROOT / "titles" / "crashbash" / "dat28241_module.json"
-DAT28136_MANIFEST = ROOT / "titles" / "crashbash" / "dat28136_module.json"
-DAT28382_MANIFEST = ROOT / "titles" / "crashbash" / "dat28382_module.json"
-DAT22510_MANIFEST = ROOT / "titles" / "crashbash" / "dat22510_module.json"
+TITLE = ROOT / "titles" / "crashbash"
+MANIFEST = TITLE / "boot_module.json"
+MENU_MANIFEST = TITLE / "menu_module.json"
+OVERLAY_LBAS = (28272, 28241, 28136, 28382, 22510, 28118, 28359, 28310, 28194, 28096, 28041, 28019, 28082)
 
 # Measured code modules in CRASHBSH.DAT, keyed by the image name used for identity, override scope and cache invalidation.
 #
@@ -24,11 +21,7 @@ DAT22510_MANIFEST = ROOT / "titles" / "crashbash" / "dat22510_module.json"
 MODULES: dict[str, pathlib.Path] = {
     "BOOT": MANIFEST,
     "MENU": MENU_MANIFEST,
-    "DAT28272": DAT28272_MANIFEST,
-    "DAT28241": DAT28241_MANIFEST,
-    "DAT28136": DAT28136_MANIFEST,
-    "DAT28382": DAT28382_MANIFEST,
-    "DAT22510": DAT22510_MANIFEST,
+    **{f"DAT{lba}": TITLE / f"dat{lba}_module.json" for lba in OVERLAY_LBAS},
 }
 
 

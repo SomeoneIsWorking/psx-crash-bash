@@ -11,17 +11,21 @@ The RE map behind it is `docs/plans/replay-interpolation.md`; owners are in `doc
 (`registerDisplayFrameOverride`) hands the table to the guest's own DrawOTag and carries the draw base
 `0x800569D8` into the table walked next (`ordering_table_slots.cpp:followDrawBase`) → `psxport:GpuDevice`
 executes it into the frame record → `FramePresenter` seals it, asks `Runtime::sealedFrameIsCut`
-(`FrameCut`: process state, mode scene or menu screen changed) and presents the in-betweens
+(`FrameCut`: process state, mode scene or menu screen changed, or the level begun again) and presents the in-betweens
 `Runtime::replayFrame` captured, then the record.
 
 - **Widescreen**: `Runtime::guestWidescreenProjection` declares the player's aspect; the record canvas
-  adds the margins and the guest's own primitives fill them. The match HUD is anchored (`render/hud_anchor.*`):
+  adds the margins and the guest's own primitives fill them; `render/mesh_cull.*` widens the box test
+  `bbox_visible` `0x8001AF2C`, which skips meshes outside the picture, by the same margins. The match HUD is anchored (`render/hud_anchor.*`):
   BOOT `DrawLevelHud` `0x800798A4` is split into elements at each `eng_render` `0x8001C298` and `eng_render_subs`
   `0x8001C2C0` it calls (the clock digits, the countdown, each big score, each player's portrait with its power bar and
   score digits, the slot 5 message panels). The `gfx_set_viewport` `0x80018B08` before the slot 5 panels ends the
   open element: the DRAWENV it takes from the pool is no packet, so it belongs to none. Each element's packets move to
   the drawn picture's edge on their side of the centre column (psxport `anchorHudElement`); one across the centre
   stays. In-betweens anchor inside their redraw. Guest RAM keeps the 4:3 layout.
+- **Depth**: `render/world_depth.*` marks `draw_verts` `0x800193A8`, which places every model's vertices. A model of the game
+  world (`MainCamera`, not placed on the screen) carries its view depth, nearer by the bias the game sorts it with;
+  the others carry none and keep the sort's order. One slot of the sort spans 8 view units.
 - **A frame that presented nothing** goes to `Game::presentation.commitUnpresented`, which seals no record.
 
 ## In-betweens
@@ -62,7 +66,7 @@ executes it into the frame record → `FramePresenter` seals it, asks `Runtime::
     below them) with the part of a row kept on their words (`GuestRedraw::writeCopy`), so the record draws them
     placed at scale.
 - **Identity**: a component pairs by address, `ComponentIncarnations` generation (every copy of the render
-  template `0x8005A830` starts a life; its copiers are listed in `component_incarnation.h`), draw kind and,
+  template `0x8005A830` starts a life; its copiers are listed in `component_incarnation.h`; `FreeExtension` `0x80023404` ends the lives in the freed block), draw kind and,
   except in screen space, model +0x6C; a context by address; a scroll by scroller address and strip. Unpaired
   records are drawn as they are now. BOOT's scratch component `0x800A0C74` is refilled inside the draw and is
   not sampled.
@@ -84,6 +88,6 @@ and `PSXPORT_DEBUG=fielddigest` reaches the same `ram=` hash at every guest fiel
 
 ## Known gaps
 
-- No cut below scene level, and a pose does not cross-blend an animation switch or blend a loop wrap (issue 0050).
+- A pose does not cross-blend an animation switch or blend a loop wrap (issue 0050).
 - The native ClearOTagR body leaves guest RAM different from the guest DMA path at a few fields, which
   re-converge the next field (issue 0048).

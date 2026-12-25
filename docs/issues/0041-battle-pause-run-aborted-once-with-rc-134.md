@@ -1,12 +1,16 @@
 ---
 id: 0041
 title: a Battle Crate Crush pause run aborted once (rc 134) and left no log
-status: open
+status: resolved
 state_items: S006
 created: 2026-10-09
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 # 0041 — a Battle Crate Crush pause run aborted once (rc 134) and left no log
+
+**Closed 2026-12-25, not proven.** The lost log leaves no cause. Every level of the game now loads and plays by itself without an
+abort, all four Crate Crush arenas among them; the scan found and fixed two causes of the same rc 134 (issue 0061). Neither can be tied
+to this run, whose replay code has been replaced since.
 
 **State:** S006
 

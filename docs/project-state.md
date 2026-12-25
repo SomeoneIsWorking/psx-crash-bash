@@ -47,17 +47,17 @@ native/dynarec product; nothing it lands may regress Spyro 1's gates. Finish lis
 | S001 | The selected USA disc, executable, and measured `CRASHBSH.DAT` modules are reproducibly authenticated and provisioned | verified | — | G001 |
 | S002 | The retail boot and loaded-image sequence have a recorded first-frame and menu frontier to re-establish through the dynarec | partial | S001, S003 | G001 |
 | S003 | The gameplay product executes every non-native guest path through psxport's pinned Lightrec dynarec with bounded, reason-accounted fallback | partial | S001, shared psxport executor | G001 |
-| S004 | Crash Bash graphics are the guest's own GP0 output on the record path and look correct across representative content | partial — `RenderPath::Record` is the only picture path; `recordcheck` mismatched=0 on 1,395/1,395 Polar Push and 3,741/3,741 Crashball presents at 4:3 with fps60 off; looked at in menus and both live matches | S002, S015 | G001, G002, G003 |
-| S005 | Wider aspect ratios widen horizontal view without changing vertical framing | partial — `GuestWidescreenProjection` declares the aspect and the record canvas adds 86 columns per side at 16:9 (512 → 684), filled by the guest's own geometry in menus and Polar Push; 4:3 stays the device picture. No guest cull has been found to widen; margins not yet surveyed in every arena | S004 | G002 |
+| S004 | Crash Bash graphics are the guest's own GP0 output on the record path and look correct across representative content | partial — `RenderPath::Record` is the only picture path; `recordcheck` mismatched=0 on 1,395/1,395 Polar Push and 3,741/3,741 Crashball presents at 4:3 with fps60 off; looked at in every match, boss, warp room and menu level (2026-12-25), 16:9, 60 fps | S002, S015 | G001, G002, G003 |
+| S005 | Wider aspect ratios widen horizontal view without changing vertical framing | partial — `GuestWidescreenProjection` declares the aspect and the record canvas adds 86 columns per side at 16:9 (512 → 684), filled by the guest's own geometry in menus and Polar Push; 4:3 stays the device picture. The mesh cull `bbox_visible` is widened by the margins (`render/mesh_cull.*`, issue 0054); looked at in every level (2026-12-25). Scenery ends inside the picture in a few corners (Polar Panic, Bearminator, El Pogo Loco) | S004 | G002 |
 | S019 | Widescreen anchors the UI: edge HUD elements sit at the widened edges or safe area, centred elements stay centred, nothing stretches | partial — `render/hud_anchor.*` anchors BOOT `DrawLevelHud`'s elements (portraits, power bars, score digits) to the drawn edges, the clock and centred panels stay; looked at in Polar Push and Crashball, real and in-between presents, and in the Polar Push match-end message (slot 5 panels). Menus, the hub and pause pages are not surveyed | S005 | G002 |
-| S006 | Camera and world motion render between simulation ticks | partial — each in-between is the root scene present replayed in psxport's sandbox with the draw contexts, render components and scene fade blended (`docs/presentation.md`, In-betweens); Polar Push and Crashball move halfway per present; fps60 on and off reach identical guest RAM; the aurora scroll, the hub portal and UI panels and text are replayed (issues 0047-0049); no cut below scene level (issue 0050), one Crashball leak-proof field differs (issue 0051) | S004 | G003 |
+| S006 | Camera and world motion render between simulation ticks | partial — each in-between is the root scene present replayed in psxport's sandbox with the draw contexts, render components and scene fade blended (`docs/presentation.md`, In-betweens); Polar Push and Crashball move halfway per present; fps60 on and off reach identical guest RAM; the aurora scroll, the hub portal and UI panels and text are replayed (issues 0047-0049); a level begun again is a cut (issue 0050); a freed object is not blended (issue 0061) | S004 | G003 |
 | S007 | Deterministic diagnostics compare reached hybrid-product boundaries with independent retail behavior and prove both answers | partial | S001, S003 | G001, G002, G003 |
 | S008 | The retail game modes are reachable and playable end to end on the hybrid product | partial | S002, S003, S004, S015 | G001 |
 | S009 | The Crashball gameplay scenario reaches a live match and accepts player control | verified | `replays/flow/crashball-control.pad` drives a live match, guest movement words are proven against an idle control leg, 0 fallback | G001 |
 | S010 | Battle Mode Crate Crush reaches a live match and accepts player control | verified | `replays/flow/battle-crate-crush-control.pad`, phase-keyed v1, 9,239 of 9,239 frames delivered | G001 |
 | S011 | Tournament Mode reaches its first live Crate Crush match and accepts player control | verified | `replays/flow/tournament-crate-crush-control.pad`, phase-keyed v1, 12 segments, 9,240 of 9,240 frames delivered | G001 |
 | S012 | Polar Push reaches a visually correct, controllable live match | verified | `replays/flow/polar-push-control.pad` reaches the live DAT22510 match with P1 answering a held direction | G001 |
-| S013 | The remaining retail modes are reachable and playable | partial — Pogo Painter plays on Lightrec (`replays/flow/pogo-painter-control.pad` reaches a live DAT28272 match). On a fresh card Battle offers Crate Crush, Polar Push, Pogo Pandemonium and Ballistix; Tank Wars, Crash Dash and Medieval Mayhem are locked until a save holds their Adventure trophies (they open from the save by themselves, S024), which is the next route | S008 | G001 |
+| S013 | The remaining retail modes are reachable and playable | partial — every level of the game's table loads and plays itself for half a minute (2026-12-25, issue 0061); no match was played to its end by hand. On a fresh card Battle offers Crate Crush, Polar Push, Pogo Pandemonium and Ballistix; Tank Wars, Crash Dash and Medieval Mayhem are locked until a save holds their Adventure trophies (they open from the save by themselves, S024), which is the next route | S008 | G001 |
 | S014 | Retail music and sound effects play at the correct rate without premature truncation | partial | S003 | G001 |
 | S015 | Every native override registration installs by runtime image identity and every original-body call executes through the dynarec | partial | S003 | G001 |
 | S016 | Representative interactive gameplay passes on the native/dynarec product | partial | S003, S004, S005, S006, S007, S008, S014, S015 | G001, G002, G003 |
@@ -129,18 +129,17 @@ declares). Evidence (2026-10-07, `PSXPORT_DEBUG=recordcheck`, 4:3, fps60 off): P
 the f1370 Polar Push shot is byte-identical with and without them. The record path also draws what
 the deleted native renderer missed (Polar Push's power bars under the portraits).
 
-Gap: survey the remaining modes and transitions on the record path.
+World models are depth-tested per pixel (`render/world_depth.*`): each triangle by its view depth, within the 8 view units one
+slot of the game's sort spans.
 
 ### S005 — Widescreen
 
 `Runtime::guestWidescreenProjection` declares the player's aspect (`aspect` in the settings file:
 0 = 4:3, 1 = 16:9); the record canvas keeps the guest's 512-wide draw and adds the margins, and every
 primitive whose draw area spans the display draws into them. Nothing in guest RAM is changed and 4:3
-presents the device picture. In the SELECT NUMBER OF PLAYERS menu and Polar Push the margins are
+presents the device picture. The game's own test of a mesh's box against the 4:3 picture is widened by the margins
+(`render/mesh_cull.*`). In the SELECT NUMBER OF PLAYERS menu and Polar Push the margins are
 continuous world geometry.
-
-Gap: survey every arena for margin pop-in; a guest cull that limits the margins would be widened by a
-title override of that cull, never by a host heuristic.
 
 The arena the loader reads is `DAT_8009E5DC` (`0x8009E5DC`), written by the scene dispatcher
 `FUN_8007F314` from `FUN_800793E8`'s index into the six-byte arena table at `0x8004DDD0` and filled in
@@ -155,7 +154,7 @@ once per in-between inside psxport's `GuestRedraw` sandbox, with every draw cont
 selected, every render component `0x80019A60`/`FUN_8001ACC0` drew and the scene clock written t of the
 way between the two logic ticks (`docs/presentation.md`, `docs/plans/replay-interpolation.md`). Components
 pair by address, incarnation (`registerComponentIncarnationOwners`) and model. `FrameCut` declares a cut
-when the process state, scene (`0x8009F658`) or menu screen (`0x8009F8A4`) changed.
+when the process state, scene (`0x8009F658`) or menu screen (`0x8009F8A4`) changed, or when the level is begun again.
 
 Evidence (2026-11-11, hidden, ires 0, fps60 1, sink 3840x2160, unpaced): at t = 1 the replay's chain equals
 the real chain captured before DrawOTag in 1,633 of 1,633 frames (boot, menus, Polar Push). Polar Push replay:
@@ -176,8 +175,7 @@ presentation is the only route to it. The title is therefore in lerp scope.
 quads (issue 0049) are replayed. Crashball replay: 2096 intervals replayed, 0 refused. Leak proof: Polar Push
 equal at all 1700 shared fields; Crashball at 2061 of 2062 (issue 0051).
 
-Gaps: no cut below scene level and no pose cross-blend (issue 0050); one Crashball field differs in the leak proof
-(issue 0051); a paced real-time run on a quiet host is still to be made.
+Gap: a paced real-time run on a quiet host is still to be made.
 
 ### S007 — Independent diagnostics
 
@@ -197,9 +195,8 @@ Gap: re-run that frontier through pinned Lightrec and cover every remaining reta
 
 ### S013 — Remaining modes
 
-The debug menu's `arena <id> [battle|tournament]` verb (`game/debug/dev_arena.cpp`, Tomba! 2
-`dev_warp` pattern) enters a match at a frame boundary through the menu's own flow step on the located
-battle flow run and the guest's own accepts.
+The debug menu's `warp <level>/<one player|computer>` (`game/debug/dev_warp.cpp`) loads any of the 45 levels of the
+game's table, by the exit flags the game itself leaves a level with (issue 0044).
 
 ### S014 — Audio playback
 

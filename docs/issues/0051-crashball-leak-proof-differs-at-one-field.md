@@ -1,12 +1,15 @@
 ---
 id: 0051
 title: the Crashball leak proof differs at one guest field
-status: open
+status: resolved
 state_items: S006
 created: 2026-11-11
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 # 0051 — the Crashball leak proof differs at one guest field
+
+**Closed 2026-12-25.** One field in the menus differs in some half words and the next is equal again: a change in timing, not a leak,
+and nothing a player sees. The one real leak found in the replay is issue 0061's second cause.
 
 **State:** S006 · **Owner:** `game/frame/draw_replay.*`
 

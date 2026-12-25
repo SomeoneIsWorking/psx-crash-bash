@@ -3,8 +3,8 @@
 #include "core.h"
 #include "execution/image_identity_state.h"
 #include "execution_control.h"
-#include "image_identity.h"
 #include "guest_executor.h"
+#include "image_identity.h"
 #include "native_dispatch.h"
 #include "resumable_guest_call.h"
 #include "runtime/session.h"
@@ -43,6 +43,22 @@ const char *imageName(GuestImage image) {
     return "dat28241";
   case GuestImage::Dat28382:
     return "dat28382";
+  case GuestImage::Dat28118:
+    return "dat28118";
+  case GuestImage::Dat28359:
+    return "dat28359";
+  case GuestImage::Dat28310:
+    return "dat28310";
+  case GuestImage::Dat28194:
+    return "dat28194";
+  case GuestImage::Dat28096:
+    return "dat28096";
+  case GuestImage::Dat28041:
+    return "dat28041";
+  case GuestImage::Dat28019:
+    return "dat28019";
+  case GuestImage::Dat28082:
+    return "dat28082";
   }
   return "unknown";
 }

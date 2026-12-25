@@ -55,6 +55,14 @@ configure_crashbash_module_identity(dat28272)
 configure_crashbash_module_identity(dat28241)
 configure_crashbash_module_identity(dat28382)
 configure_crashbash_module_identity(dat22510)
+configure_crashbash_module_identity(dat28118)
+configure_crashbash_module_identity(dat28359)
+configure_crashbash_module_identity(dat28310)
+configure_crashbash_module_identity(dat28194)
+configure_crashbash_module_identity(dat28096)
+configure_crashbash_module_identity(dat28041)
+configure_crashbash_module_identity(dat28019)
+configure_crashbash_module_identity(dat28082)
 
 set(CRASHBASH_TITLE_INCLUDE_DIRS game)
 
@@ -75,8 +83,8 @@ set(CRASHBASH_SEAM_SOURCES
   game/frame/draw_replay.cpp
   game/input/recording_phase.cpp
   game/debug/debug_menu.cpp
-  game/debug/dev_arena.cpp
   game/debug/dev_pause.cpp
+  game/debug/dev_warp.cpp
   game/frame/display_frame.cpp
   game/frame/gpu_timeout.cpp
   game/boot/memory_card_startup.cpp
@@ -91,8 +99,10 @@ set(CRASHBASH_SEAM_SOURCES
   game/render/component_motion.cpp
   game/render/context_motion.cpp
   game/render/hud_anchor.cpp
+  game/render/mesh_cull.cpp
   game/render/ordering_table_slots.cpp
   game/render/texture_scroll_motion.cpp
+  game/render/world_depth.cpp
   game/save/guest_text.cpp
   game/save/save_screens.cpp
   game/save/save_times.cpp

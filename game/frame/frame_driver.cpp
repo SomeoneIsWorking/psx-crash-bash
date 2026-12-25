@@ -77,7 +77,7 @@ void FrameDriver::resumeProcessState(Core &core) {
 void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   // Developer request, applied at the frame boundary.
   Session &title = session(core);
-  title.devArena.applyArmed(core, frame);
+  title.devWarp.applyArmed(core, frame);
   title.devPause.applyArmed(core, frame);
   ui::frameStart(core);
   // Per-frame profiler (`PSXPORT_DEBUG=perf`).

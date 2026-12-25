@@ -27,8 +27,10 @@
 #include "render/component_motion.h"
 #include "render/context_motion.h"
 #include "render/hud_anchor.h"
+#include "render/mesh_cull.h"
 #include "render/ordering_table_slots.h"
 #include "render/texture_scroll_motion.h"
+#include "render/world_depth.h"
 #include "runtime/session.h"
 #include "save/save_screens.h"
 #include "title/guest.h"
@@ -111,6 +113,8 @@ void Runtime::registerOverrides(Game &game) {
   render::registerComponentIncarnationOwners(core);
   render::registerTextureScrollNotes(core);
   render::registerHudAnchorOverrides(core);
+  render::registerMeshCullOverride(core);
+  render::installWorldDepth(core);
   render::nameOrderingTables(core);
   save::registerSaveScreenOverrides(core);
   ui::registerOptionsMenuOverrides(core);

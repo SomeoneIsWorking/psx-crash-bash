@@ -28,12 +28,12 @@ The tracked machine-readable executable identity is `executable.json`.
 ## Loaded-module evidence
 
 The first file read loads 189 sectors at `0x80078C90`; its first word is the dispatcher entry
-`0x80092BDC`. That BOOT module later reuses a nested slot at `0x800B32B4` for MENU and three
-DAT-prefixed alternatives. MENU's raw function table at `+0x6270` holds observed callback
+`0x80092BDC`. That BOOT module later reuses a nested slot at `0x800B32B4` for MENU, the hub (DAT28136)
+and one module per minigame. MENU's raw function table at `+0x6270` holds observed callback
 `0x800B5244`; the entryless alternatives are reached through runtime-patched dispatch tables and are
 therefore named by measured disc LBA rather than inferred roles. Full-DAT identity, disc LBA, DAT
-offset, payload identity, load range, and any entry-pointer evidence are tracked in the five
-`*_module.json` manifests. Provisioning verifies 32/32 facts before publishing any payload. The
+offset, payload identity, load range, and any entry-pointer evidence are tracked in the
+`*_module.json` manifests, one per module. Provisioning verifies every fact before publishing any payload. The
 Cross-controlled product path loads the 42-sector DAT28136 image from LBA 28136, executes registration
 body `0x800B4E1C`, replaces app callback `0x80093038` with `0x800B4694`, and executes the new callback.
 

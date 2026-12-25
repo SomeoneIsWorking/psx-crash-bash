@@ -48,6 +48,18 @@ inline constexpr std::uint32_t kDrawOtBase = 0x800569D8u;
 // Model draw: FUN_80019A60(frame code, model data, flags, component), reached from the standard
 // (0x80019F1C) and alternate (0x8001DD50) object draw callbacks.
 inline constexpr std::uint32_t kModelDraw = 0x80019A60u;
+// Its draw_verts, which projects a mesh's strips and links their triangles, and bbox_visible, whether a mesh's box is
+// in the picture.
+inline constexpr std::uint32_t kDrawVertices = 0x800193A8u;
+inline constexpr std::uint32_t kBoxVisible = 0x8001AF2Cu;
+// RenderState: the picture's right column (halfword), what a draw adds to its depth before it takes a slot (halfword)
+// and the draw context in use; the context of the game world.
+inline constexpr std::uint32_t kRenderStateClipRight = 0x800569B4u;
+inline constexpr std::uint32_t kRenderStateDepthBias = 0x800569DCu;
+inline constexpr std::uint32_t kRenderStateContext = 0x800569E0u;
+inline constexpr std::uint32_t kMainCamera = 0x80051640u;
+// A component's flag (+0x00): placed on the screen, not in the world.
+inline constexpr std::uint32_t kComponentScreenSpace = 0x10000000u;
 
 // A render component (0x80019A60's a3) is 0xA8 bytes, chained through +0x5C. It begins a new life
 // when one of these copies the template 0x8005A830 into it; they are the template's only copiers.
@@ -65,6 +77,14 @@ inline constexpr std::uint32_t kPlacedComponentAlloc = 0x8001D6B4u;
 inline constexpr std::uint32_t kPlacedComponentInit = 0x8001E0A8u;
 inline constexpr std::uint32_t kPlacedComponentCount = 0x18u;
 inline constexpr std::uint32_t kPlacedComponentArray = 0x1Cu;
+// FreeExtension(extension): gives back an object's extension, an engine component or its own components among them,
+// for the next AllocExtension to lay out as something else. Its byte size is 8 bytes before it, over two flag bits.
+inline constexpr std::uint32_t kFreeExtension = 0x80023404u;
+// It leaves any other address alone: the heap's bounds are these two words.
+inline constexpr std::uint32_t kExtensionHeapFirst = 0x8005A7B8u;
+inline constexpr std::uint32_t kExtensionHeapEnd = 0x8005A7BCu;
+inline constexpr std::uint32_t kExtensionSizeBefore = 8u;
+inline constexpr std::uint32_t kExtensionSize = ~3u;
 // Animation node creators for node types 0, 3 and 5: pop a node off this list; its component is at +8.
 inline constexpr std::uint32_t kAnimationNodeFreeList = 0x80058B70u;
 inline constexpr std::uint32_t kAnimationNodeComponent = 8u;
@@ -173,10 +193,8 @@ inline constexpr std::uint32_t kRenderLoadingScreen = 0x8009421Cu;
 // FUN_8002AEE0.
 inline constexpr std::uint32_t kDeriveView = 0x80014540u;
 
-// Arena read by FUN_800793E8; MENU fills it from the SELECT BATTLE TYPE cursor (FUN_800b7ef4). The
-// dispatcher FUN_8007F314 needs the scene machine's prepared frame, so $a1 is not the arena index;
-// the arena goes in through the accept's flow-table entry (dev_arena.cpp).
-inline constexpr std::uint32_t kArenaSelection = 0x8009E5DCu;
+// The level the game loads next (decomp NextGameMode) once a level is left with kExitToNextMode.
+inline constexpr std::uint32_t kNextGameMode = 0x8009E5DCu;
 // Six-byte arena records: level type FUN_800793e8 switches on (0x104 Crate Crush, 0x106..0x10E arena
 // families), per-family slot, the game's arena id.
 inline constexpr std::uint32_t kArenaTable = 0x8004DDD0u;
@@ -191,31 +209,8 @@ inline constexpr std::uint16_t kLevelPogo = 0x107u;      // pogo
 inline constexpr std::uint16_t kLevelCrashball = 0x108u; // arkenoid
 inline constexpr std::uint16_t kLevelRace = 0x10Au;      // race
 
-// Menu mode flow: 0x800B3CA8 (SELECT GAME TYPE update) calls 0x800B5360, which stores the flow table
-// in 0x800B9620 and requests the transition from record 0x8009F8A4; 0x800B5410 advances it one
-// entry per screen accept. 0x800B5360 makes no guest call, so it never returns to its boundary.
-inline constexpr std::uint32_t kModeAccept = 0x800B5360u;
-inline constexpr std::uint32_t kModeAcceptReturnPc = 0x800B53C8u;
-// A mode's flow table is a run of screen records starting at SELECT GAME TYPE: Battle at 0x800B8EA0,
-// Tournament at 0x800B8ED0. The attract demo's short flow at 0x800B8EC0 skips the arena screen, so
-// the table is located by the screen its fourth entry reaches.
-inline constexpr std::uint32_t kSelectBattleTypeBattleScreen = 0x800BA72Cu;
-inline constexpr std::uint32_t kTournamentMatchScreen = 0x8009EB84u;
-// SELECT BATTLE TYPE has two identical screen records (0x800BA72C, 0x800BAF2C); match on the update pointer.
+// SELECT BATTLE TYPE: MENU LevelSelectUpdate.
 inline constexpr std::uint32_t kSelectBattleTypeUpdate = 0x800B7458u;
-inline constexpr std::uint32_t kSelectBattleTypeEnter = 0x800B6CF4u;
-// MENU overlay range (titles/crashbash/menu_module.json).
-inline constexpr std::uint32_t kMenuImageBase = 0x800B32B4u;
-inline constexpr std::uint32_t kMenuImageBytes = 0x00008000u;
-inline constexpr std::uint32_t kModeCursor = 0x800B95F0u;
-inline constexpr std::uint32_t kModeCursorBattle = 0u;
-inline constexpr std::uint32_t kModeCursorTournament = 2u;
-inline constexpr std::uint32_t kArenaCursorPage = 0x8005A64Au;
-inline constexpr std::uint32_t kArenaCursorIndex = 0x8005A64Bu;
-inline constexpr std::uint32_t kArenaPageTable = 0x800BA324u;
-inline constexpr std::uint32_t kArenaPageCounts = 0x800BA328u;
-inline constexpr std::uint32_t kArenaEntryBytes = 0x10u;
-inline constexpr std::uint32_t kArenaPageStride = 0x8u;
 
 inline constexpr std::uint32_t kDisplayFieldsPerFrame = 0x8004E0E0u;
 inline constexpr std::uint32_t kVblankCounter = 0x8006D8DCu;
@@ -263,8 +258,25 @@ inline constexpr std::uint32_t kTextNoSavedGames = 0x800AE760u;
 // MENU: UnlockCardLevels(1) opens the battle levels the saves' trophies unlock.
 inline constexpr std::uint32_t kUnlockCardLevels = 0x800B6C04u;
 inline constexpr std::uint32_t kTextLevelLocked = 0x800B3608u;
-inline constexpr std::uint32_t kGameExitFlags = 0x8005A644u; // GameInfo +0x30, a halfword
-inline constexpr std::uint32_t kPadPressed = 0x80051380u;    // the first pad's newly pressed buttons
+
+// The game's state (decomp GameState at GameInfo 0x8005A614): who plays, and how the level being played is left.
+inline constexpr std::uint32_t kGameInfo = 0x8005A614u;
+inline constexpr std::uint32_t kGameExitDelay = kGameInfo + 0x24u;  // halfword
+inline constexpr std::uint32_t kGamePlayers = kGameInfo + 0x26u;    // byte
+inline constexpr std::uint32_t kGameExitFlags = kGameInfo + 0x30u;  // halfword
+inline constexpr std::uint32_t kGameLevelFlags = kGameInfo + 0x32u; // halfword
+inline constexpr std::uint32_t kGameHeroChoice = kGameInfo + 0x4Cu; // a byte for each player, as the next two
+inline constexpr std::uint32_t kGameTeammateChoice = kGameInfo + 0x54u;
+inline constexpr std::uint32_t kGameHeroCpu = kGameInfo + 0x5Cu;
+inline constexpr std::uint32_t kGameDemo = kGameInfo + 0x68u;
+inline constexpr std::uint32_t kGameTeams = kGameInfo + 0x6Cu;
+inline constexpr std::uint32_t kGameCredits = kGameInfo + 0x74u; // byte: the end credits run
+inline constexpr std::uint16_t kExitRequested = 0x8000u;
+inline constexpr std::uint16_t kExitToReplay = 0x0200u;
+inline constexpr std::uint16_t kExitToNextMode = 0x0008u;
+// A name for each level.
+inline constexpr std::uint32_t kLevelNames = 0x8004DCBCu;
+inline constexpr std::uint32_t kPadPressed = 0x80051380u; // the first pad's newly pressed buttons
 
 // The placed panels: EnginePool's engines, each with its position and a run of subengines.
 inline constexpr std::uint32_t kEnginePool = 0x800A0E78u;

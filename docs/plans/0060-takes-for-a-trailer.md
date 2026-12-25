@@ -13,7 +13,7 @@ The Crash Bash part of psxport plan 0294: the takes only. Music, cut, captions, 
 
     python3 coord/ally.py run psx-crash-bash --minutes 60 -- python3 tools/trailer.py
 
-- **A moment** is a battle started from the game's own menus (the `arena` warp enters nothing, issue 0044), saved as a state. A take loads
+- **A moment** is a battle started from the game's own menus (the warp of issue 0044 came later), saved as a state. A take loads
   its moment.
 - **The characters are played** through each person's own controller: an autopilot goes for the nearest rival, the ball or a part of the floor,
   as the arena asks, and attacks on the way. The second take of a pair gets the first one's presses again.

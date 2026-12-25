@@ -20,7 +20,7 @@ constexpr std::uint32_t kMaxResidentRanges = 64u;
 constexpr std::uint32_t kMaxNameBytes = 64u;
 
 bool knownImage(std::uint32_t value) {
-  return value <= static_cast<std::uint32_t>(GuestImage::Dat28382);
+  return value <= static_cast<std::uint32_t>(GuestImage::Dat28082);
 }
 
 bool ramRange(GuestAddressRange range) {

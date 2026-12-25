@@ -11,8 +11,8 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 |---|---|---|
 | `createCatalog` | `game/entry/catalog.*` | The one-title catalog: `SCUS_945.70` identity, `PSXPORT_CRASHBASH_DISC`, provisioning under `scratch/bin`, one `Runtime`; the entry is psxport's product main |
 | `Runtime` | `game/runtime/runtime.*` | The `GameRuntime`: resident admission, crt0 (`Crt0Boot`), stock libcd/VSync and the card device bound in `registerOverrides`, the title overrides, session, frame driver, packet pool, replay frame, cut, widescreen projection, input phase, title commands, native state |
-| `Session`, `session` | `game/runtime/session.*` | Per-Core title state: guest execution, `DevArena`, `DevPause`, Polar Push census, component incarnations, frame cut, draw replay |
-| `GuestExecution` | `game/execution/guest_execution.*` | Image generations per `GuestImage` (the `0x800B32B4` slot is reused by five overlays), native keys bound to them, retirement on overwrite, typed guest calls and their turn cap |
+| `Session`, `session` | `game/runtime/session.*` | Per-Core title state: guest execution, `DevWarp`, `DevPause`, Polar Push census, component incarnations, frame cut, draw replay |
+| `GuestExecution` | `game/execution/guest_execution.*` | Image generations per `GuestImage` (the `0x800B32B4` slot is reused by the menu, the hub and every minigame), native keys bound to them, retirement on overwrite, typed guest calls and their turn cap |
 | `ImageIdentityState` | `game/execution/image_identity_state.*` | The save-state section of bound image records; refuses what no title writes |
 | `imageContentIdentity`, executable and module facts | `game/execution/image_content_identity.h`; `executable_identity.h.in`, `module_image_identity.h.in` (configured to `title_metadata/execution/`, one header per module manifest) | The catalog content tag; the resident header facts and each module image's manifest facts |
 | `runBootPrefix` | `game/boot/boot_prefix.*` | The finite boot prefix after crt0; the frame driver owns repetition |
@@ -22,7 +22,7 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `FrameDriver`, `frameDriver` | `game/frame/frame_driver.*` | The `FrameDriver`: one measured process update/present per step, dev requests at the boundary, one commit |
 | `registerDisplayFrameOverride` | `game/frame/display_frame.*` | The guest's `DisplayFrame`: frame arena split, DrawOTag, fields handed to the driver |
 | `registerGpuTimeoutOverrides` | `game/frame/gpu_timeout.*` | The libgpu timeout bodies and the ClearOTagR OTC DMA body as title natives (the stock ones leave r2 differently; the DMA writes only RAM) |
-| `FrameCut` | `game/frame/frame_cut.*` | Whether a sealed record is a cut: process state, mode scene or menu screen changed |
+| `FrameCut` | `game/frame/frame_cut.*` | Whether a sealed record is a cut: process state, mode scene or menu screen changed, or the level begun again |
 | `DrawReplay` | `game/frame/draw_replay.*` | The title's `ReplayFrame`: the scene fade track, the two motion sources, when to sample and when to forget |
 | `DrawSection` | `game/frame/draw_section.*` | The replayed draw section: the root scene present on the scratchpad stack, the chain head |
 | `measuredGuestCall` | `game/frame/measured_guest_call.h` | A guest call from a retail call site with its measured instruction ticks |
@@ -32,8 +32,8 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `ui::registerOptionsMenuOverrides`, `ui::frameStart` | `game/ui/options_menu.*`, `assets/menu/` | The port's menu in the game's look, opened by Options on the title and in the pause menu |
 | `ui::followGameOptions` | `game/ui/game_options.*` | Music, effects and speakers, kept in the settings file and given to the game |
 | `registerPolarPushContactOverride`, `ContactCensus` | `game/gameplay/polar_push_contact.*` | DAT22510 Polar Push contact traversal, motion and effects |
-| `debug::DebugMenu` | `game/debug/debug_menu.*` | The title debug menu (psxport `TitleDebugMenu`): `arenas`, `pause` verbs and the warp catalogue (arena, mode) |
-| `DevArena`, `DevPause` | `game/debug/dev_arena.*`, `dev_pause.*` | The arena arrival and `pause` routes: armed by the debug menu, applied by the driver as pad presses |
+| `debug::DebugMenu` | `game/debug/debug_menu.*` | The title debug menu (psxport `TitleDebugMenu`): the `pause` verb and the warp catalogue (level, players) |
+| `DevWarp`, `DevPause` | `game/debug/dev_warp.*`, `dev_pause.*` | The warp to any level, by the game's own exit flags and next level, and the `pause` route by pad presses: armed by the debug menu, applied by the driver |
 | guest facts | `game/title/guest.h` | Recovered guest addresses and layouts; facts only |
 | `ContextMotion` | `game/render/context_motion.*` | The draw contexts whose view `FUN_80014540` derived, sampled and blended |
 | `ComponentMotion` | `game/render/component_motion.*` | The render components the model draw, root transform and text/panel/quad callbacks drew, sampled and blended (transform, pose, screen rect) |
@@ -43,6 +43,8 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `registerSaveScreenOverrides` | `game/save/save_screens.*` | BOOT's save and load screens and the locked levels and cups: which slot a list opens on, each save's date, what is answered without asking (plan 0053) |
 | `rewordBoot`, `rewordMenu` | `game/save/save_words.*` over `guest_text.*` | Those screens' words, written over the modules' own strings after each authenticated read |
 | save times | `game/save/save_times.*` | When each slot was saved, kept in the unused end of the save file's block |
+| `registerMeshCullOverride` | `game/render/mesh_cull.*` | The guest's test of a mesh's box against the picture, widened by the margins |
+| `modelDepth`, `installWorldDepth` | `game/render/world_depth.*` | The world models' view depth and the draw psxport tests by it |
 | ordering tables | `game/render/ordering_table_slots.*` | Names both tables; the draw base carried between tables |
 | AppImage | psxport `tools/port/appimage.py` over `packaging/linux/` (desktop entry, icon, metainfo) | Packages `crashbash_port` alone; the first-run disc screen and packaged defaults are psxport's `FirstRunSetup` (issue 0042) |
 | Android | `platform/android/` | Activity and SAF media import |

@@ -1,12 +1,15 @@
 ---
 id: 0043
 title: front-end load holds show the older buffer every other present
-status: open
+status: resolved
 state_items: S006
 created: 2026-10-16
-updated: 2026-12-05
+updated: 2026-12-25
 ---
 # 0043 — front-end load holds show the older buffer every other present
+
+**Closed 2026-12-25.** The load half was the defect and is fixed. The logo hold is the game's own: `UpdateIntro` holds 20 frames while
+`RenderIntro` draws nothing and the display flips between the last two pictures, which differ by a few twinkling stars. It stays as it is.
 
 **State:** S006
 

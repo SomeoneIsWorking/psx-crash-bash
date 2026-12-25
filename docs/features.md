@@ -54,14 +54,15 @@ with no row runs on the framework alone. Producers and state renders in detail: 
 | 3 | psxport `ReplaySection` | `game/frame/draw_section.cpp:DrawSection::draw` — the root scene present on the scratchpad stack |
 | 4 | psxport `MotionSource` | `game/render/context_motion.cpp:ContextMotion`, `game/render/component_motion.cpp:ComponentMotion`, `game/render/texture_scroll_motion.cpp:TextureScrollMotion` — draw contexts and render components the real draw used, texture scrolls the update linked |
 | 5 | | `game/render/component_incarnation.cpp:registerComponentIncarnationOwners` — a re-initialised component pairs with nothing |
-| 6 | psxport F-FPS60.2 | `game/frame/frame_cut.cpp:FrameCut::isCut` — process state, mode scene and menu screen changes |
+| 6 | psxport F-FPS60.2 | `game/frame/frame_cut.cpp:FrameCut::isCut` — process state, mode scene and menu screen changes, a level begun again |
 
 ## F-WIDE
 
 | hop | joins | owner |
 |---|---|---|
 | 1 | psxport F-WIDE.1 | `game/runtime/runtime.cpp:Runtime::guestWidescreenProjection` — the record canvas at the configured aspect; guest 2D is not re-laid out |
-| 2 | psxport `anchorHudElement` | `game/render/hud_anchor.cpp:HudAnchor::close` — `DrawLevelHud`'s elements moved to the drawn edges |
+| 2 | | `game/render/mesh_cull.cpp:registerMeshCullOverride` — the guest's box test `0x8001AF2C` keeps the meshes of the margins |
+| 3 | psxport `anchorHudElement` | `game/render/hud_anchor.cpp:HudAnchor::close` — `DrawLevelHud`'s elements moved to the drawn edges |
 
 ## F-SAVE
 
@@ -75,7 +76,7 @@ with no row runs on the framework alone. Producers and state renders in detail: 
 
 | hop | joins | owner |
 |---|---|---|
-| 1 | psxport F-DEBUG.1 | `game/debug/debug_menu.cpp:debug::DebugMenu` — `arenas`, `warp arena <id>/<battle|tournament>` (`DevArena`) and `pause <action>` (`DevPause`), applied by `FrameDriver::stepFrame` at a frame boundary |
+| 1 | psxport F-DEBUG.1 | `game/debug/debug_menu.cpp:debug::DebugMenu` — `warp <level>/<one player|computer>` (`DevWarp`: any level of the table, by name or number) and `pause <action>` (`DevPause`), applied by `FrameDriver::stepFrame` at a frame boundary |
 
 ## CB-MENU (title only)
 
