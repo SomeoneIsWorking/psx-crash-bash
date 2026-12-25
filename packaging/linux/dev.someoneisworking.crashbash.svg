@@ -1,39 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
   <title id="title">Crash Bash port icon</title>
-  <desc id="description">Four coloured arena arrows converge on a bright central sphere.</desc>
+  <desc id="description">A wooden crate knocked loose in front of the four players' colours.</desc>
   <defs>
-    <linearGradient id="backdrop" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#142d63"/>
-      <stop offset="1" stop-color="#071126"/>
-    </linearGradient>
-    <radialGradient id="orb" cx="42%" cy="32%" r="72%">
-      <stop offset="0" stop-color="#fffbd1"/>
-      <stop offset=".45" stop-color="#ffc928"/>
-      <stop offset="1" stop-color="#e65d0c"/>
-    </radialGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".42"/>
-    </filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#e8342c"/><stop offset="1" stop-color="#3fbf46"/></linearGradient>
+    <radialGradient id="light" cx="0.5" cy="0.46" r="0.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0.82"/><stop offset="0.55" stop-color="#ffffff" stop-opacity="0.25"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.00"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.09"/><stop offset="0.7" stop-color="#000000" stop-opacity="0.06"/><stop offset="1" stop-color="#000000" stop-opacity="0.56"/></linearGradient>
+    <clipPath id="tile"><rect x="16" y="16" width="480" height="480" rx="112"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    <linearGradient id="plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a052"/><stop offset="1" stop-color="#b26a24"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc873"/><stop offset="1" stop-color="#c87a2a"/></linearGradient><linearGradient id="boom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#ffd23a"/></linearGradient>
   </defs>
-
-  <rect x="20" y="20" width="472" height="472" rx="106" fill="url(#backdrop)"/>
-  <rect x="35" y="35" width="442" height="442" rx="91" fill="none" stroke="#6fa9e9" stroke-width="6" opacity=".75"/>
-
-  <g filter="url(#shadow)" stroke="#071126" stroke-width="12" stroke-linejoin="round">
-    <path fill="#ef4b35" d="M256 70 337 163 302 163 302 224 210 224 210 163 175 163Z"/>
-    <path fill="#42a6ee" d="m442 256-93 81v-35h-61v-92h61v-35Z"/>
-    <path fill="#79c94b" d="m256 442-81-93h35v-61h92v61h35Z"/>
-    <path fill="#f5a623" d="m70 256 93-81v35h61v92h-61v35Z"/>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <path d="M256 262L-69.3 -63.3L256 -198L581.3 -63.3Z" fill="#e8342c"/><path d="M256 262L581.3 -63.3L716 262L581.3 587.3Z" fill="#2b8df0"/><path d="M256 262L581.3 587.3L256 722L-69.3 587.3Z" fill="#ffb81f"/><path d="M256 262L-69.3 587.3L-204 262L-69.3 -63.3Z" fill="#3fbf46"/>
+    <rect width="512" height="512" fill="url(#light)"/>
+    <g filter="url(#shadow)"><path d="M501.4 279.2L416.8 310.7L457.5 377L379.7 375.7L395.6 464.6L318.2 418.1L291.7 491.2L244.3 429.6L184.7 497.4L172.7 407.9L99 432.9L117.7 357.3L27.5 353L90 287.9L24.6 245.8L95.2 213.3L42.3 140.1L132.3 148.3L124.4 71L193.8 105.9L218.1 18.9L267.7 94.4L323.3 40L339.3 116.1L422.4 80.8L394.3 166.7L471.5 176.2L422 236.1Z" fill="url(#boom)" stroke="#2a1204" stroke-width="12" stroke-linejoin="round"/><g transform="rotate(-9 256 262)"><rect x="150" y="162" width="212" height="38" rx="5" fill="url(#plank)" stroke="#5a2a08" stroke-width="5"/><rect x="150" y="204" width="212" height="38" rx="5" fill="url(#plank)" stroke="#5a2a08" stroke-width="5"/><rect x="150" y="246" width="212" height="38" rx="5" fill="url(#plank)" stroke="#5a2a08" stroke-width="5"/><rect x="150" y="288" width="212" height="38" rx="5" fill="url(#plank)" stroke="#5a2a08" stroke-width="5"/><rect x="150" y="330" width="212" height="38" rx="5" fill="url(#plank)" stroke="#5a2a08" stroke-width="5"/><path d="M168 338L324 176L346 198L190 360Z" fill="url(#beam)" stroke="#4a2006" stroke-width="6" stroke-linejoin="round"/><rect x="134" y="146" width="38" height="232" rx="8" fill="url(#beam)" stroke="#4a2006" stroke-width="7"/><rect x="340" y="146" width="38" height="232" rx="8" fill="url(#beam)" stroke="#4a2006" stroke-width="7"/><rect x="130" y="142" width="252" height="40" rx="8" fill="url(#beam)" stroke="#4a2006" stroke-width="7"/><rect x="130" y="342" width="252" height="40" rx="8" fill="url(#beam)" stroke="#4a2006" stroke-width="7"/><circle cx="153" cy="162" r="7" fill="#ffe6b0" stroke="#4a2006" stroke-width="4"/><circle cx="153" cy="362" r="7" fill="#ffe6b0" stroke="#4a2006" stroke-width="4"/><circle cx="359" cy="162" r="7" fill="#ffe6b0" stroke="#4a2006" stroke-width="4"/><circle cx="359" cy="362" r="7" fill="#ffe6b0" stroke="#4a2006" stroke-width="4"/></g></g>
   </g>
-
-  <circle cx="256" cy="256" r="87" fill="#0b1d3c" stroke="#a8d4ff" stroke-width="8"/>
-  <circle cx="256" cy="256" r="58" fill="url(#orb)" stroke="#fff4a8" stroke-width="7" filter="url(#shadow)"/>
-  <path d="M226 239c13-27 48-38 73-19" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".72"/>
-
-  <g fill="#fff" opacity=".9">
-    <circle cx="91" cy="91" r="7"/>
-    <circle cx="421" cy="101" r="5"/>
-    <circle cx="105" cy="420" r="5"/>
-    <circle cx="421" cy="421" r="7"/>
-  </g>
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="none" stroke="url(#rim)" stroke-width="8"/>
 </svg>
