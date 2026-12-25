@@ -11,6 +11,7 @@ Play *Crash Bash* on your PC, from your own PlayStation disc.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
 - **Quick save and quick load** in play, with F5 and F9.
+- **Two to four players.** Each has their own controller, and one can take the keyboard.
 - **Your own buttons on screen.** The game's button pictures show the key or controller button you have set.
 - **No waiting for the disc.** The game's own loading waits are cut short.
 - **Saves without memory card questions.** The save list shows when each game was saved and opens on the newest one. The
@@ -78,11 +79,11 @@ Pictures in widescreen with the resolution raised.
 
 ## Known problems
 
-In v0.4.0, the current release:
+In v0.5.0, the current release:
 
 - **Not every mode has been tried.** Crate Crush, Polar Push, Pogo Pandemonium, Crashball and the start of Tournament
   mode have been played. In Adventure mode, only the hub, saving and loading have been tried. The other games have not.
-- **A second controller probably does not work yet**, so expect to play against the computer only.
+- **Playing with several controllers has been tried only with simulated ones**, not with real ones.
 - In widescreen, a small dark gap can show at the left or right edge of the sea in Polar Push.
 - There is no autosave yet: save in Adventure mode's hub before you quit.
 - The keys and touch buttons of the tank, race and Medieval Mayhem arenas have not been tried in play.
