@@ -55,6 +55,10 @@ public:
   psx::input::KeyLayout keyLayout() const override;
   psx::input::TouchLayout touchLayout() const override;
   std::uint32_t touchButtonsShown(Core &core) const override;
+  std::uint32_t padPorts() const override {
+    return psx::input::kMaxPadPorts;
+  }
+  bool keyboardPlaysAlone() const override;
   std::span<const psx::present::OutlineFont> outlineFonts(Core &core) const override;
   const psx::present::OutlineGlyphs *outlineGlyphs(Core &core) const override;
   std::uint64_t inputPhase(Core &core) const override {

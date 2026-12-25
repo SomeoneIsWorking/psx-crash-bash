@@ -68,8 +68,12 @@ The controls stand in the margins beside the 4:3 picture of a wide phone, and th
 
 ## Two players and more
 
-The port answers for one controller port: a second controller adds to the first player, and a second keyboard player gets nothing. The other
-three are played by the computer.
+Up to four people play, each with a controller. The first controller plays as player 1 together with the keyboard; every further one joins as the
+next player with its first press of a button. The game's own SELECT NUMBER OF PLAYERS offers as many as there are controllers, and the computer
+plays the rest.
+
+With "Keyboard plays with: Nobody" on the Controls page, the keyboard (and the touch buttons) is player 1 alone and the controllers are
+players 2 to 4, so two people need one controller. Two people on one keyboard are not offered.
 
 ## The game's prompts
 

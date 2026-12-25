@@ -15,12 +15,14 @@ namespace {
 psx::config::Var<long> cvMusic("PSXPORT_CRASHBASH_MUSIC", 70, psx::config::kSaved);
 psx::config::Var<long> cvEffects("PSXPORT_CRASHBASH_EFFECTS", 100, psx::config::kSaved);
 psx::config::Var<long> cvSpeakers("PSXPORT_CRASHBASH_SPEAKERS", 0, psx::config::kSaved);
-const psx::config::Registration kRegistration{cvMusic, cvEffects, cvSpeakers};
+psx::config::Var<long> cvKeyboardPlayer("PSXPORT_CRASHBASH_KEYBOARD_PLAYER", 0, psx::config::kSaved);
+const psx::config::Registration kRegistration{cvMusic, cvEffects, cvSpeakers, cvKeyboardPlayer};
 
 constexpr psx::config::SteppedRange kPercent{.min = 0, .max = 100, .step = 5};
 constexpr std::array<const char *, 2> kSpeakers{"Stereo", "Mono"};
+constexpr std::array<const char *, 2> kKeyboardPlayers{"The first controller", "Nobody"};
 
-const std::array<psx::game::TitleIntSetting, 3> kSettings{{
+const std::array<psx::game::TitleIntSetting, 4> kSettings{{
     {.id = "music", .label = "Music", .unit = "%", .var = &cvMusic, .range = kPercent},
     {.id = "effects", .label = "Effects", .unit = "%", .var = &cvEffects, .range = kPercent},
     {.id = "speakers",
@@ -29,6 +31,12 @@ const std::array<psx::game::TitleIntSetting, 3> kSettings{{
      .var = &cvSpeakers,
      .range = {.min = 0, .max = 1, .step = 1},
      .labels = kSpeakers},
+    {.id = "keyboard_player",
+     .label = "Keyboard plays with",
+     .unit = "",
+     .var = &cvKeyboardPlayer,
+     .range = {.min = 0, .max = 1, .step = 1},
+     .labels = kKeyboardPlayers},
 }};
 
 void follow(Core &core, std::uint32_t option, const psx::config::Var<long> &percent) {
@@ -42,6 +50,10 @@ void follow(Core &core, std::uint32_t option, const psx::config::Var<long> &perc
 
 std::span<const psx::game::TitleIntSetting> gameOptionSettings() {
   return kSettings;
+}
+
+bool keyboardPlaysAlone() {
+  return cvKeyboardPlayer.get() != 0;
 }
 
 void followGameOptions(Core &core) {

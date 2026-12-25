@@ -148,6 +148,10 @@ std::span<const psx::game::TitleIntSetting> Runtime::titleIntSettings() const {
   return ui::gameOptionSettings();
 }
 
+bool Runtime::keyboardPlaysAlone() const {
+  return ui::keyboardPlaysAlone();
+}
+
 psx::input::KeyLayout Runtime::keyLayout() const {
   return input::keyLayout();
 }

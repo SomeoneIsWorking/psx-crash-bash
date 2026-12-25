@@ -46,6 +46,7 @@
 			</pane>
 
 			<pane id="controls" title="Controls">
+				<select-button adjust="title:keyboard_player" help="Nobody: the keyboard is player 1 and the controllers players 2 to 4."><key>Keyboard plays with</key><value></value></select-button>
 				<select-button toggle="touch_controls" help="Shows buttons on a touch screen."><key>Touch controls</key><value></value></select-button>
 				<select-button adjust="title:speed_up" help="How fast the game runs with the Speed Up key."><key>Speed-up</key><value></value></select-button>
 				<select-button adjust="title:speed_up_switch" help="Hold the key, or press it for on and again for off."><key>Speed Up key</key><value></value></select-button>

@@ -71,6 +71,7 @@ native/dynarec product; nothing it lands may regress Spyro 1's gates. Finish lis
 | S025 | The game has its own controls for keyboard, controller and touch, each changeable | partial — plans 0055 and 0057, `docs/controls.md`; the button pictures show the set keys; not tried on a phone, whole matches not played | S003 | G001 |
 | S026 | One options menu in the game's own look, opened by Options on the title and in the pause menu, and by Esc | verified — plan 0056 (2026-12-24) | S003, S025 | G001 |
 | S027 | The player can save and load at any moment (F5, F9, the Saves page) | verified — plan 0058 (2026-12-24) | S003, S026 | G001 |
+| S028 | Two to four people play on one PC, each with a controller, or one on the keyboard | partial — plan 0059, psxport issue 0255. SEEN 2026-12-25 with injected controllers, from the title: battles for two (Crate Crush) and four (Crate Crush, Polar Push, Pogo Pandemonium, Crashball), where each press moves its own person's character and nobody else's; one person is offered one player only and plays as before; "Keyboard plays with" in Controls. Gaps: real controllers, three players in a battle, Tournament and Adventure with two | S003, S025 | G001 |
 
 ## Capability details
 

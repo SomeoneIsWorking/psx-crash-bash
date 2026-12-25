@@ -206,9 +206,11 @@ bool GuestExecution::ownsEveryActiveResidency() const {
 void GuestExecution::restoreBoundImages(const std::vector<BoundImageRecord> &records) {
   for (const auto &binding : bindings_) {
     removeRegistrations(binding);
-    core_.imageCatalog().deactivate(binding.identity);
   }
   bindings_.clear();
+  // The machine's restore has already published the state's residencies under generations no binding
+  // names, so retiring only the bound ones would leave those active for the rest of the run.
+  core_.imageCatalog().adopt({});
   for (const BoundImageRecord &record : records) {
     const psx::cpu::ImageIdentity identity =
         core_.imageCatalog().activate(record.name, record.range, record.contentIdentity);
