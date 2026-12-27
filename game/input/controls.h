@@ -1,5 +1,6 @@
 #pragma once
 
+#include "escape_key.h"
 #include "host_input.h"
 #include "key_layout.h"
 #include "touch_layout.h"
@@ -19,5 +20,8 @@ psx::input::KeyLayout keyLayout();
 psx::input::TouchLayout touchLayout();
 // Its buttons that mean something now, by the game being played.
 std::uint32_t touchButtonsShown(Core &core);
+// What Esc does now (psx::game::GameRuntime::escapeStep), and whether Start ends what is on screen (skippable).
+psx::input::EscapeStep escapeStep(Core &core);
+bool skippable(Core &core);
 
 } // namespace crashbash::input

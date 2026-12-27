@@ -43,7 +43,7 @@ raw data track, the `.bin` file; a `.chd` file has a different one.
    It needs a graphics card with Vulkan support.
 
 Play with a controller, the keyboard or a touch screen. Options, on the title and in the pause menu, opens the port's
-own menu, and so does Esc at any time; F11 switches full screen. Every key and button can be changed in that menu,
+own menu. Esc pauses; F11 switches full screen. Every key and button can be changed in that menu,
 under Controls.
 
 | Action | Keyboard | Controller |

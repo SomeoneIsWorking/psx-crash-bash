@@ -59,6 +59,8 @@ public:
   psx::input::KeyLayout keyLayout() const override;
   psx::input::TouchLayout touchLayout() const override;
   std::uint32_t touchButtonsShown(Core &core) const override;
+  psx::input::EscapeStep escapeStep(Core &core) const override;
+  bool skippable(Core &core) const override;
   std::uint32_t padPorts() const override {
     return psx::input::kMaxPadPorts;
   }

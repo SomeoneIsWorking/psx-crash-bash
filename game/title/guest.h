@@ -148,6 +148,11 @@ inline constexpr std::uint32_t kSceneClockAgeSlot = 8u;
 inline constexpr std::uint32_t kModeScene = 0x8009F720u;
 inline constexpr std::uint32_t kPauseFlags = 0x8005A624u;
 inline constexpr std::uint32_t kPauseOpenBit = 0x1u;
+// UpdatePause's page bits: none of them is the menu's rows, where Start resumes; a page goes back with Triangle.
+inline constexpr std::uint32_t kPausePageBits = 0x023F8FE4u;
+// The rules, before a game and from the pause menu, in panels: PauseRecIndex counts them from 0.
+inline constexpr std::uint32_t kPauseRulesBit = 0x40u;
+inline constexpr std::uint32_t kRulesPanel = 0x8009BD14u;
 
 // process_interrupt(control, screen): puts a screen over the current one. SELECT GAME TYPE's OPTIONS calls it with the
 // menu record below and OptionsScreen of the titles overlay.

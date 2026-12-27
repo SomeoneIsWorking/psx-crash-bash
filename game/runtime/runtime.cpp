@@ -168,6 +168,14 @@ std::uint32_t Runtime::touchButtonsShown(Core &core) const {
   return input::touchButtonsShown(core);
 }
 
+psx::input::EscapeStep Runtime::escapeStep(Core &core) const {
+  return input::escapeStep(core);
+}
+
+bool Runtime::skippable(Core &core) const {
+  return input::skippable(core);
+}
+
 std::span<const psx::present::OutlineFont> Runtime::outlineFonts(Core &core) const {
   return session(core).promptIcons.fonts(core);
 }

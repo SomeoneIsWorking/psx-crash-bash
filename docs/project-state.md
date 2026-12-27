@@ -72,6 +72,7 @@ native/dynarec product; nothing it lands may regress Spyro 1's gates. Finish lis
 | S026 | One options menu in the game's own look, opened by Options on the title and in the pause menu, and by Esc | verified — plan 0056 (2026-12-24) | S003, S025 | G001 |
 | S027 | The player can save and load at any moment (F5, F9, the Saves page) | verified — plan 0058 (2026-12-24) | S003, S026 | G001 |
 | S028 | Two to four people play on one PC, each with a controller, or one on the keyboard | partial — plan 0059, psxport issue 0255. SEEN 2026-12-25 with injected controllers, from the title: battles for two (Crate Crush) and four (Crate Crush, Polar Push, Pogo Pandemonium, Crashball), where each press moves its own person's character and nobody else's; one person is offered one player only and plays as before; "Keyboard plays with" in Controls. Gaps: real controllers, three players in a battle, Tournament and Adventure with two | S003, S025 | G001 |
+| S029 | One way into the menus: Esc pauses, closes the pause menu and goes back a page, in the rules too; the boot logos are skipped with Esc, Enter or Space; the port's menu opens from OPTIONS, with Game speed under Gameplay | verified: seen in Crate Crush, its rules and pause menu (psxport plan 0310, 2026-12-26) | — | G001 |
 
 ## Capability details
 

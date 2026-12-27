@@ -17,8 +17,7 @@ using namespace psx::input;
 // A prompt shows the first action of its button that has a key: Jump for Cross, which the how-to-play pages name and
 // the menus answer to as well, and Back for Triangle. Most menus do not answer Start, so Enter is Confirm and P pauses.
 constexpr std::array kLayout{
-    KeyBinding{
-        "jump", "Jump, Force Field", kButtonCross, {SDL_SCANCODE_SPACE, SDL_SCANCODE_K, SDL_SCANCODE_Z}, {kPadSouth}},
+    KeyBinding{"jump", "Jump, Force Field", kButtonCross, {SDL_SCANCODE_SPACE, SDL_SCANCODE_Z}, {kPadSouth}},
     KeyBinding{"confirm", "Confirm", kButtonCross, {SDL_SCANCODE_RETURN, SDL_SCANCODE_KP_ENTER}, {}},
     KeyBinding{"back", "Back", kButtonTriangle, {SDL_SCANCODE_BACKSPACE}, {}},
     KeyBinding{"attack", "Kick, Shoot, Charge", kButtonSquare, {SDL_SCANCODE_J, SDL_SCANCODE_X}, {kPadWest}},
@@ -29,7 +28,7 @@ constexpr std::array kLayout{
                {SDL_SCANCODE_LSHIFT, SDL_SCANCODE_E},
                {kPadRightTrigger, kPadRightShoulder}},
     KeyBinding{"turn_left", "Turn Left", kLeftSide, {SDL_SCANCODE_Q}, {kPadLeftTrigger, kPadLeftShoulder}},
-    KeyBinding{"taunt", "Taunt", kButtonTriangle, {SDL_SCANCODE_I}, {kPadNorth}},
+    KeyBinding{"taunt", "Taunt", kButtonTriangle, {SDL_SCANCODE_T}, {kPadNorth}},
     KeyBinding{"pause", "Pause", kButtonStart, {SDL_SCANCODE_P}, {kPadStart}},
 };
 
@@ -84,6 +83,26 @@ std::uint32_t touchButtonsShown(Core &core) {
   default:
     return menus | bit(Grab);
   }
+}
+
+EscapeStep escapeStep(Core &core) {
+  const std::uint32_t pause = core.mem_r32(guest::kPauseFlags);
+  if ((pause & guest::kPauseOpenBit) != 0u) {
+    if ((pause & guest::kPauseRulesBit) != 0u && core.mem_r32(guest::kRulesPanel) == 0u) {
+      return {}; // nothing comes before the first panel
+    }
+    return EscapeStep::back((pause & guest::kPausePageBits) == 0u ? kButtonStart : kButtonTriangle);
+  }
+  const std::uint32_t mode = core.mem_r32(guest::kGameMode);
+  const bool plays = core.mem_r32(guest::kSceneTransition + guest::kSceneCurrentSlot) == guest::kModeScene &&
+                     mode < guest::kArenaCount &&
+                     core.mem_r16(guest::kArenaTable + mode * guest::kArenaRecordBytes) != guest::kLevelTitles;
+  return plays ? EscapeStep::pause(kButtonStart) : EscapeStep{};
+}
+
+bool skippable(Core &core) {
+  const std::uint32_t scene = core.mem_r32(guest::kSceneTransition + guest::kSceneCurrentSlot);
+  return scene != 0u && core.mem_r32(scene + guest::kSceneTransitionUpdateSlot) == guest::kBootLogoUpdate;
 }
 
 } // namespace crashbash::input

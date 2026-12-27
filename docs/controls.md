@@ -1,7 +1,7 @@
 # Crash Bash's controls
 
 What the player does, and why each action sits where it does on keyboard, controller and touch screen. The keys are
-`game/input/controls.cpp`; every one can be changed in the port's menu (Esc, Controls). Source: the decomp
+`game/input/controls.cpp`; every one can be changed in the port's menu (Options, Controls). Source: the decomp
 (`external/crash_bash_decomp`), whose arena code reads the buttons.
 
 ## From moment to moment
@@ -34,14 +34,15 @@ pauses.
 |---|---|---|
 | Move | W A S D, arrows | |
 | Kick, Shoot, Charge | J, X | the attack of every game under the forefinger |
-| Jump, Force Field | Space, K, Z | the thumb |
+| Jump, Force Field | Space, Z | the thumb |
 | Pick Up, Throw, Drop Mine | L, C | next to the other two |
 | Go Faster, Turn Right | Left Shift, E | the little finger can hold it through a race |
 | Turn Left | Q | opposite E |
-| Taunt | I | out of the way |
+| Taunt | T | its own letter, out of the way |
 | Confirm | Enter | menus wait for Cross, not Start, so Enter is not Pause |
 | Back | Backspace | |
-| Pause | P | |
+| Pause | Esc, P | Esc also closes the pause menu, and goes back one page in it and in the rules |
+| Skip the logos | Esc, Enter, Space | A, B or Start on a controller too; the corner names Enter while one begins |
 | Speed Up | Tab, the key left of 1 | held, or on and off if the options say so |
 | Quick Save, Quick Load | F5, F9 | apart from the game's own saves; also on the menu's Saves page |
 
