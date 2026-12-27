@@ -50,12 +50,12 @@ under Controls.
 |---|---|---|
 | Move | W A S D or arrow keys | Left stick or d-pad |
 | Kick, Shoot, Charge | J or X | X |
-| Jump, Force Field | Space, K or Z | A |
+| Jump, Force Field | Space or Z | A |
 | Pick Up, Throw, Drop Mine | L or C | B |
 | Go Faster, Turn Right | Left Shift or E | Right trigger or bumper |
 | Turn Left | Q | Left trigger or bumper |
-| Taunt | I | Y |
-| Pause | P | Menu |
+| Taunt | T | Y |
+| Pause | Esc, P | Menu |
 | Speed the game up | Tab, or the key left of 1, held | None until you set one |
 | Quick save, quick load | F5, F9 | None until you set one |
 | Confirm, Back | Enter, Backspace | A, Y |
