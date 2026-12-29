@@ -125,6 +125,7 @@ psxport_add_product(
   SOURCES game/entry/catalog.cpp
   LIBRARIES crashbash_seam
 )
+psxport_add_first_run_page(crashbash_port DIR assets/first_run)
 target_include_directories(crashbash_port PRIVATE ${CRASHBASH_TITLE_INCLUDE_DIRS}
                            "${CMAKE_CURRENT_BINARY_DIR}/title_metadata")
 set_target_properties(
