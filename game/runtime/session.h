@@ -1,6 +1,5 @@
 #pragma once
 
-#include "debug/dev_pause.h"
 #include "debug/dev_warp.h"
 #include "execution/guest_execution.h"
 #include "frame/draw_replay.h"
@@ -24,7 +23,6 @@ public:
   runtime::GuestExecution execution;
   // Developer requests the control channel arms and the frame driver applies.
   debug::DevWarp devWarp;
-  debug::DevPause devPause;
   polar::ContactCensus polarContactCensus;
   // The render components' incarnations, which pair a component's samples across in-betweens.
   render::ComponentIncarnations componentIncarnations;
