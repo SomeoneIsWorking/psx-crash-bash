@@ -28,7 +28,7 @@
 				<select-button toggle="widescreen" help="How the extra width is filled."><key>Widescreen</key><value></value></select-button>
 				<select-button toggle="ires" help="How finely the game is drawn. Higher is sharper and costs more."><key>Resolution</key><value></value></select-button>
 				<select-button toggle="fps60" help="Draws the frames in between, so motion is twice as smooth."><key>60 fps</key><value></value></select-button>
-				<select-button toggle="visual_packs" help="Uses the added picture packs."><key>Picture packs</key><value></value></select-button>
+				<select-button toggle="visual_packs" help="Uses the picture packs you have added."><key>Picture packs</key><value></value></select-button>
 				<select-button toggle="smooth_geometry" help="Rounds off the corners of curved shapes."><key>Smooth shapes</key><value></value></select-button>
 			</pane>
 
@@ -39,7 +39,7 @@
 			</pane>
 
 			<pane id="gameplay" title="Gameplay">
-				<select-button open="speed" help="Runs the game faster while a key is pressed."><key>Game speed</key></select-button>
+				<select-button open="speed" help="Runs the game faster while you press a key."><key>Game speed</key></select-button>
 				<div id="title_settings"></div>
 			</pane>
 
