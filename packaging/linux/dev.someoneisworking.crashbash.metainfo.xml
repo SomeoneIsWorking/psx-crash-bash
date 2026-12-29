@@ -5,6 +5,11 @@
   <summary>PC-native port of Crash Bash</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.someoneisworking">
+    <name>SomeoneIsWorking</name>
+  </developer>
+  <url type="homepage">https://github.com/SomeoneIsWorking/psx-crash-bash</url>
+  <url type="bugtracker">https://github.com/SomeoneIsWorking/psx-crash-bash/issues</url>
   <description>
     <p>
       A PC-native port of Crash Bash. The original game is not included; first launch asks the
