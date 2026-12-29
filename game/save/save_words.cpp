@@ -68,7 +68,7 @@ constexpr std::array kMenuWords{
     Rewording{guest::kTextLevelLocked,
               "INSERT MEMORY CARD\nWITH CRASH BASH DATA\nTO CHECK FOR\nUNLOCKED LEVELS",
               "WIN ITS TROPHY IN\nADVENTURE MODE\nAND SAVE TO\nUNLOCK IT"},
-    Rewording{0x800B36C8u, "PRESS \377 TO\nCHECK MEMORY CARD\nFOR SAVED GAME", ""},
+    Rewording{guest::kTextCheckCardForSave, "PRESS \377 TO\nCHECK MEMORY CARD\nFOR SAVED GAME", ""},
 };
 static_assert(rewordingsFit(kMenuWords));
 

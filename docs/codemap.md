@@ -41,6 +41,7 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `HudAnchor` | `game/render/hud_anchor.*` | BOOT `DrawLevelHud`'s elements (split at its `eng_render`/`eng_render_subs` calls) anchored to the widened picture's edges |
 | `TextureScrollMotion` | `game/render/texture_scroll_motion.*` | The strips `FUN_80028F28` scrolled in the update, sampled; a replay rewrites their two DR_MOVEs at the blended scroll, placed by the part of a row |
 | `registerSaveScreenOverrides` | `game/save/save_screens.*` | BOOT's save and load screens and the locked levels and cups: which slot a list opens on, each save's date, what is answered without asking (plan 0053) |
+| `AdventureAutosave` | `game/save/adventure_autosave.*` | The autosave in warp rooms, and CONTINUE on SELECT GAME TYPE |
 | `rewordBoot`, `rewordMenu` | `game/save/save_words.*` over `guest_text.*` | Those screens' words, written over the modules' own strings after each authenticated read |
 | save times | `game/save/save_times.*` | When each slot was saved, kept in the unused end of the save file's block |
 | `registerMeshCullOverride` | `game/render/mesh_cull.*` | The guest's test of a mesh's box against the picture, widened by the margins |

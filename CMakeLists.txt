@@ -103,6 +103,7 @@ set(CRASHBASH_SEAM_SOURCES
   game/render/ordering_table_slots.cpp
   game/render/texture_scroll_motion.cpp
   game/render/world_depth.cpp
+  game/save/adventure_autosave.cpp
   game/save/guest_text.cpp
   game/save/save_screens.cpp
   game/save/save_times.cpp

@@ -264,6 +264,27 @@ inline constexpr std::uint32_t kTextNoSavedGames = 0x800AE760u;
 inline constexpr std::uint32_t kUnlockCardLevels = 0x800B6C04u;
 inline constexpr std::uint32_t kTextLevelLocked = 0x800B3608u;
 
+// SELECT GAME TYPE (decomp titles.c): its page, the row chosen, the frames its hint stays, and its nine PlaceRecs.
+inline constexpr std::uint32_t kMainMenuInit = 0x800B5614u;
+inline constexpr std::uint32_t kMainMenuUpdate = 0x800B3CA8u;
+inline constexpr std::uint32_t kMainMenuPlaces = 0x800B8518u;
+inline constexpr std::uint32_t kMainMenuCursor = 0x800B95F0u;
+inline constexpr std::uint32_t kMainMenuHintTimer = 0x800B9624u;
+// "PRESS TO CHECK MEMORY CARD FOR SAVED GAME", 44 bytes, emptied by save_words.
+inline constexpr std::uint32_t kTextCheckCardForSave = 0x800B36C8u;
+// The pause menu's "CONTINUE", in the resident image.
+inline constexpr std::uint32_t kTextContinue = 0x8004C910u;
+// PlaceEngineSlot(slot, PlaceRecs); PlaySfx(sound, 0, 0, volume, pitch, 0); music_request(-1) ends the music.
+inline constexpr std::uint32_t kPlaceEngineSlot = 0x80095BECu;
+inline constexpr std::uint32_t kPlaySfx = 0x80022660u;
+inline constexpr std::uint32_t kMusicRequest = 0x8002C284u;
+// The process that loads the level GameInfo names, and its enter.
+inline constexpr std::uint32_t kLevelLoadProcess = 0x800A00DCu;
+inline constexpr std::uint32_t kInitLevelLoad = 0x800936C4u;
+// The five warp rooms among the levels.
+inline constexpr std::uint16_t kFirstWarpRoom = 0x21u;
+inline constexpr std::uint16_t kLastWarpRoom = 0x25u;
+
 // The game's state (decomp GameState at GameInfo 0x8005A614): who plays, and how the level being played is left.
 inline constexpr std::uint32_t kGameInfo = 0x8005A614u;
 inline constexpr std::uint32_t kGameExitDelay = kGameInfo + 0x24u;  // halfword

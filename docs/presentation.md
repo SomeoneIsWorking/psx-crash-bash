@@ -25,7 +25,8 @@ executes it into the frame record → `FramePresenter` seals it, asks `Runtime::
   stays. In-betweens anchor inside their redraw. Guest RAM keeps the 4:3 layout.
 - **Depth**: `render/world_depth.*` marks `draw_verts` `0x800193A8`, which places every model's vertices. A model of the game
   world (`MainCamera`, not placed on the screen) carries its view depth, nearer by the bias the game sorts it with;
-  the others carry none and keep the sort's order. One slot of the sort spans 8 view units.
+  the others carry none and keep the sort's order, the hub portal among them: it is sorted at its own scale in a table
+  of its own, linked whole into one slot. One slot of the sort spans 8 view units.
 - **A frame that presented nothing** goes to `Game::presentation.commitUnpresented`, which seals no record.
 
 ## In-betweens

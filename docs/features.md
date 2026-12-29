@@ -71,6 +71,7 @@ with no row runs on the framework alone. Producers and state renders in detail: 
 | 1 | psxport F-SAVE.2 | `game/runtime/runtime.cpp:Runtime::nativeState` — `GuestExecution`'s bound image records |
 | 2 | psxport F-CD.3 | `game/disc/cd_file_read.cpp` → `game/save/save_words.cpp:rewordBoot`, `rewordMenu` — the save and unlock screens' words after each module read |
 | 3 | | `game/save/save_screens.cpp:registerSaveScreenOverrides` — BOOT's save and load screens and the unlocks from saves |
+| 4 | psxport card autosave | `game/save/adventure_autosave.cpp` — the copies kept in warp rooms and CONTINUE |
 
 ## F-DEBUG
 

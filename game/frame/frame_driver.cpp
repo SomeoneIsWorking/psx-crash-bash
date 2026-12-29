@@ -80,6 +80,7 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   title.devWarp.applyArmed(core, frame);
   title.devPause.applyArmed(core, frame);
   ui::frameStart(core);
+  title.autosave.frameStart(core);
   // Per-frame profiler (`PSXPORT_DEBUG=perf`).
   game_.perf.frameBegin();
   game_.timing.frameTick();

@@ -2,12 +2,11 @@
 
 #include "core.h"
 #include "execution/guest_execution.h"
-#include "frame/measured_guest_call.h"
 #include "r3000.h"
+#include "save/override_call.h"
 #include "save/save_times.h"
 #include "title/guest.h"
 
-#include <array>
 #include <cstdint>
 #include <string>
 
@@ -31,17 +30,6 @@ constexpr std::uint32_t kStatsY = 0xDAu + 2u * kRowGain;
 constexpr std::uint32_t kStatsEngine = guest::kEnginePool + 3u * guest::kEngineBytes;
 constexpr std::uint32_t kPromptPanel = 11u;
 constexpr std::uint32_t kFirstPrompt = 13u;
-
-// A guest call from an override: the argument registers and the return address are the override's again afterwards.
-template <typename... Args> std::uint32_t call(Core &core, std::uint32_t target, Args... args) {
-  const std::array<std::uint32_t, 5> saved{core.r[4], core.r[5], core.r[6], core.r[7], core.r[psx::cpu::kRa]};
-  const std::uint32_t value = measuredGuestCall(core, target, core.r[psx::cpu::kRa], 0u, args...);
-  for (std::uint32_t index = 0; index < 4u; ++index) {
-    core.r[4u + index] = saved[index];
-  }
-  core.r[psx::cpu::kRa] = saved[4];
-  return value;
-}
 
 void bootOriginal(Core &core, std::uint32_t address) {
   runtime::callOriginal(core, runtime::GuestImage::Boot, address);

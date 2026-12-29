@@ -117,6 +117,7 @@ void Runtime::registerOverrides(Game &game) {
   render::installWorldDepth(core);
   render::nameOrderingTables(core);
   save::registerSaveScreenOverrides(core);
+  save::AdventureAutosave::registerOverrides(core);
   ui::registerOptionsMenuOverrides(core);
 }
 
