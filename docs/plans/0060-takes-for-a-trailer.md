@@ -41,6 +41,3 @@ steps back; a picture repeats only in the first 20 or so and at the load in `qui
 | `sharp`, `sharp-native` | 8-170 | |
 | `speed-3x`, `quick`, `menu`, `touch` | all; 100-540; all; 10-420 | the load in `quick` is at 330 |
 | `end-balls`, `end-polar` | all; 100-400 | |
-
-`tools/trailer.py` steered the player by scripted button presses and was removed on 2026-12-30: nothing simulates a press (psxport issue
-0326). The next takes come from the title's own demos and from commands. What follows is how the first ones were made.

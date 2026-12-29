@@ -11,7 +11,7 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 |---|---|---|
 | `createCatalog` | `game/entry/catalog.*` | The one-title catalog: `SCUS_945.70` identity, `PSXPORT_CRASHBASH_DISC`, provisioning under `scratch/bin`, one `Runtime`; the entry is psxport's product main |
 | `Runtime` | `game/runtime/runtime.*` | The `GameRuntime`: resident admission, crt0 (`Crt0Boot`), stock libcd/VSync and the card device bound in `registerOverrides`, the title overrides, session, frame driver, packet pool, replay frame, cut, widescreen projection, input phase, title commands, native state |
-| `Session`, `session` | `game/runtime/session.*` | Per-Core title state: guest execution, `DevWarp`, Polar Push census, component incarnations, frame cut, draw replay |
+| `Session`, `session` | `game/runtime/session.*` | Per-Core title state: guest execution, `DevWarp`, `DevPause`, Polar Push census, component incarnations, frame cut, draw replay |
 | `GuestExecution` | `game/execution/guest_execution.*` | Image generations per `GuestImage` (the `0x800B32B4` slot is reused by the menu, the hub and every minigame), native keys bound to them, retirement on overwrite, typed guest calls and their turn cap |
 | `ImageIdentityState` | `game/execution/image_identity_state.*` | The save-state section of bound image records; refuses what no title writes |
 | `imageContentIdentity`, executable and module facts | `game/execution/image_content_identity.h`; `executable_identity.h.in`, `module_image_identity.h.in` (configured to `title_metadata/execution/`, one header per module manifest) | The catalog content tag; the resident header facts and each module image's manifest facts |
@@ -33,7 +33,7 @@ Frame loop: owned. `FrameDriver` runs the process runner `0x800270F0`'s update a
 | `ui::followGameOptions` | `game/ui/game_options.*` | Music, effects and speakers, kept in the settings file and given to the game |
 | `registerPolarPushContactOverride`, `ContactCensus` | `game/gameplay/polar_push_contact.*` | DAT22510 Polar Push contact traversal, motion and effects |
 | `debug::DebugMenu` | `game/debug/debug_menu.*` | The title debug menu (psxport `TitleDebugMenu`): the `pause` verb and the warp catalogue (level, players) |
-| `DevWarp` | `game/debug/dev_warp.*` | The warp to any level, by the game's own exit flags and next level: armed by the debug menu, applied by the driver |
+| `DevWarp`, `DevPause` | `game/debug/dev_warp.*`, `dev_pause.*` | The warp to any level, by the game's own exit flags and next level, and the `pause` route by pad presses: armed by the debug menu, applied by the driver |
 | guest facts | `game/title/guest.h` | Recovered guest addresses and layouts; facts only |
 | `ContextMotion` | `game/render/context_motion.*` | The draw contexts whose view `FUN_80014540` derived, sampled and blended |
 | `ComponentMotion` | `game/render/component_motion.*` | The render components the model draw, root transform and text/panel/quad callbacks drew, sampled and blended (transform, pose, screen rect) |

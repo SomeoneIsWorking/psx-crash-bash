@@ -77,7 +77,7 @@ with no row runs on the framework alone. Producers and state renders in detail: 
 
 | hop | joins | owner |
 |---|---|---|
-| 1 | psxport F-DEBUG.1 | `game/debug/debug_menu.cpp:debug::DebugMenu` — `warp <level>/<one player|computer>` (`DevWarp`: any level of the table, by name or number), applied by `FrameDriver::stepFrame` at a frame boundary |
+| 1 | psxport F-DEBUG.1 | `game/debug/debug_menu.cpp:debug::DebugMenu` — `warp <level>/<one player|computer>` (`DevWarp`: any level of the table, by name or number) and `pause <action>` (`DevPause`), applied by `FrameDriver::stepFrame` at a frame boundary |
 
 ## CB-MENU (title only)
 

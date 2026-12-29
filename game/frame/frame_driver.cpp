@@ -78,6 +78,7 @@ void FrameDriver::stepFrame(Core &core, std::uint32_t frame) {
   // Developer request, applied at the frame boundary.
   Session &title = session(core);
   title.devWarp.applyArmed(core, frame);
+  title.devPause.applyArmed(core, frame);
   ui::frameStart(core);
   title.autosave.frameStart(core);
   // Per-frame profiler (`PSXPORT_DEBUG=perf`).
