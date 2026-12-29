@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your Crash Bash disc (.chd)",
+      "label": "Crash Bash disc (.chd)",
       "help": "A .chd image of the original PlayStation disc of Crash Bash.",
       "formats": [
         {
