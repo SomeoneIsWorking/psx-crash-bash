@@ -12,3 +12,4 @@ Terminal=false
 Categories=Game;ActionGame;
 Keywords=Crash;Bash;PlayStation;Party;
 StartupNotify=true
+X-Psxport-Updates=true

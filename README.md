@@ -10,6 +10,7 @@ Play *Crash Bash* on your PC, from your own PlayStation disc.
   edges.
 - **60 fps.** The original runs at 30; the frames in between are drawn from the game's own movement.
 - **Sharper picture.** 3D is drawn at up to 8 times the original resolution.
+- **Autosave and Continue.** Adventure mode saves by itself in the warp rooms, and the title menu starts with Continue.
 - **Quick save and quick load** in play, with F5 and F9.
 - **Two to four players.** Each has their own controller, and one can take the keyboard.
 - **Your own buttons on screen.** The game's button pictures show the key or controller button you have set.
@@ -79,13 +80,12 @@ Pictures in widescreen with the resolution raised.
 
 ## Known problems
 
-In v0.5.2, the current release:
+In v0.6.0, the current release:
 
 - **Not every mode has been tried.** Crate Crush, Polar Push, Pogo Pandemonium, Crashball and the start of Tournament
   mode have been played. In Adventure mode, only the hub, saving and loading have been tried. The other games have not.
 - **Playing with several controllers has been tried only with simulated ones**, not with real ones.
 - In widescreen, small black corners can show in the Bearminator and El Pogo Loco arenas, and a thin one at the horizon of Polar Push.
-- There is no autosave yet: save in Adventure mode's hub before you quit.
 - The keys and touch buttons of the tank, race and Medieval Mayhem arenas have not been tried in play.
 - The touch controls have been tried only on a PC, not on a real touch screen.
 - The macOS version starts on an Apple silicon Mac, but has not been played there.
