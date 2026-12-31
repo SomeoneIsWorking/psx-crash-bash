@@ -17,6 +17,9 @@ Play *Crash Bash* on your PC, from your own PlayStation disc.
 - **No waiting for the disc.** The game's own loading waits are cut short.
 - **Saves without memory card questions.** The save list shows when each game was saved and opens on the newest one. The
   levels and cups your saves have unlocked are open in Battle and Tournament mode without asking.
+- **Straight textures.** Floors and walls do not bend or swim as they do on the PlayStation.
+- **Speed up.** The game runs two, three or four times as fast while a key is held.
+- **Touch controls** with buttons made for the game, shown at the first touch.
 
 ## What you need
 
